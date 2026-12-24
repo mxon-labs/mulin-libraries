@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MulinCreatorProject>
+<MulinCreatorProject>
+    <Duts>
+        <Dut id="32770" data_type_kind="Enumeration" name="ModbusError" namespace="MXOn" description="Why a request failed" public="true" members_data_type="64" members_data_name="INT">
+            <Members>
+                <Member name="NoError" value="0"/>
+                <Member name="TimedOut" value="1" comment="No response, even after resending"/>
+                <Member name="NotConnected" value="2" comment="Not connected, or the connection was lost during the request"/>
+                <Member name="InvalidRequest" value="3" comment="Quantity or StartAddress is out of range, or Data is too short"/>
+                <Member name="ExceptionResponse" value="4" comment="The server rejected the request. See ExceptionCode"/>
+                <Member name="InvalidResponse" value="5" comment="The response does not follow the Modbus specification"/>
+                <Member name="NotCalled" value="6" comment="The FB was not called for more than 1 second during the request"/>
+            </Members>
+        </Dut>
+    </Duts>
+</MulinCreatorProject>

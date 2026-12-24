@@ -1,0 +1,10 @@
+# Built packages and build output
+*.mlz
+Package/
+
+# Local files of MuLiN Creator
+.mulin/
+.cache/
+*.user
+.clangd
+compile_commands.json

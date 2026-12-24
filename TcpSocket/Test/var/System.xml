@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MulinCreatorProject>
+<MulinCreatorProject>
+    <Variables name="System">
+        <Variable name="Controller" section="VarGlobal" data_type="Mulin.ControllerStatus" predefined="1" comment="State of the controller, including redundancy.">
+            <AllowDataTypes>Mulin.ControllerStatus</AllowDataTypes>
+        </Variable>
+        <Variable name="Project" section="VarGlobal" data_type="Mulin.ProjectInfo" predefined="1" comment="The project downloaded to the controller.">
+            <AllowDataTypes>Mulin.ProjectInfo</AllowDataTypes>
+        </Variable>
+        <Variable name="MainTask" section="VarGlobal" data_type="Mulin.TaskStatus" predefined="1" comment="Execution statistics of this task.">
+            <AllowDataTypes>Mulin.TaskStatus</AllowDataTypes>
+        </Variable>
+    </Variables>
+</MulinCreatorProject>

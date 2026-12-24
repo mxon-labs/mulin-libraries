@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MulinCreatorProject>
+<MulinCreatorProject>
+    <FunctionBlocks>
+        <FunctionBlock id="20481" name="ModbusReadBits" namespace="MXOn" type="FB" description="Reads coils or discrete inputs" codeLanguage="Cxx" public="true" help="# ModbusReadBits&#10;&#10;Reads coils or discrete inputs into `Data`, starting at its first element. Reads up to 2000 at a time.&#10;&#10;| `Area` | Area read | Function code |&#10;|---|---|---|&#10;| `ModbusBitArea#Coils` (default) | Coils | 1 |&#10;| `ModbusBitArea#DiscreteInputs` | Discrete inputs | 2 |&#10;&#10;`Data` can be any BOOL array that holds `Quantity` elements.&#10;&#10;## Notes&#10;&#10;- **Addresses start at 0.** 40001 in a device manual is holding register `StartAddress` 0.&#10;- `Data` is left unchanged if the request fails.&#10;- A rising edge of `Trigger` starts the request. Edges are ignored while `Busy` is TRUE.&#10;- `Done` and `Error` stay TRUE until `Trigger` turns FALSE. If it is already FALSE, they are TRUE for one scan only.&#10;- **Call it every scan until it finishes.** If it is not called for more than 1 second, the request is dropped and the next call reports `NotCalled`.&#10;- If there is no connection, it reports `NotConnected` at once without waiting.&#10;- When `ErrorID` is `ExceptionResponse`, the server rejected the request. `ExceptionCode` is 1 for an illegal function, 2 for an illegal address, 3 for an illegal value and 4 for a device failure.&#10;- `UnitId` is the number of a device behind a gateway. Leave it at 255 for a directly connected device. If the device does not accept that, change it to 1 or 0.&#10;" createdTime="2026-12-22 18:29:27" modifyTime="2026-12-22 18:29:28">
+            <Variables>
+                <Variable name="Client" section="VarInOut" data_type="ModbusTcpClient" comment="Connection to send the request on">
+                    <AllowDataTypes>MXOn.ModbusTcpClient</AllowDataTypes>
+                </Variable>
+                <Variable name="Data" section="VarInOut" data_type="BOOL">
+                    <Array dimension="1" variableLength="true"/>
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="Trigger" section="VarInput" data_type="BOOL" comment="A rising edge starts the request">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="UnitId" section="VarInput" data_type="USINT" initialize="255">
+                    <AllowDataTypes>USINT</AllowDataTypes>
+                </Variable>
+                <Variable name="Area" section="VarInput" data_type="ModbusBitArea" initialize="Coils">
+                    <AllowDataTypes>MXOn.ModbusBitArea</AllowDataTypes>
+                </Variable>
+                <Variable name="StartAddress" section="VarInput" data_type="UINT" comment="Starts at 0. 40001 is 0">
+                    <AllowDataTypes>UINT</AllowDataTypes>
+                </Variable>
+                <Variable name="Quantity" section="VarInput" data_type="UINT" initialize="1" comment="1~2000">
+                    <AllowDataTypes>UINT</AllowDataTypes>
+                </Variable>
+                <Variable name="Done" section="VarOutput" data_type="BOOL" comment="Stays TRUE until Trigger turns FALSE">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="Busy" section="VarOutput" data_type="BOOL">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="Error" section="VarOutput" data_type="BOOL" comment="Stays TRUE until Trigger turns FALSE">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="ErrorID" section="VarOutput" data_type="ModbusError">
+                    <AllowDataTypes>MXOn.ModbusError</AllowDataTypes>
+                </Variable>
+                <Variable name="ExceptionCode" section="VarOutput" data_type="BYTE" comment="Code sent by the server when ErrorID is ExceptionResponse">
+                    <AllowDataTypes>BYTE</AllowDataTypes>
+                </Variable>
+                <Variable name="request" section="Var" data_type="ModbusRequest">
+                    <AllowDataTypes>MXOn.ModbusRequest</AllowDataTypes>
+                </Variable>
+            </Variables>
+            <Logic/>
+        </FunctionBlock>
+    </FunctionBlocks>
+</MulinCreatorProject>

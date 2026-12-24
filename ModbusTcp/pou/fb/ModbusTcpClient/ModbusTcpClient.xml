@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MulinCreatorProject>
+<MulinCreatorProject>
+    <FunctionBlocks>
+        <FunctionBlock id="20480" name="ModbusTcpClient" namespace="MXOn" type="FB" description="Keeps a connection to one Modbus TCP server and sends requests one at a time. Call once every scan" codeLanguage="Cxx" public="true" help="# ModbusTcpClient&#10;&#10;Keeps a connection to one Modbus TCP server and sends the requests of the request FBs one at a time. Reconnects by itself when the connection is lost.&#10;&#10;**Call it once every scan**, before the request FBs. No call ever blocks the scan.&#10;&#10;## Request FBs&#10;&#10;| FB | Purpose | Function codes |&#10;|---|---|---|&#10;| `ModbusReadBits` | Read coils or discrete inputs | 1, 2 |&#10;| `ModbusReadRegisters` | Read holding or input registers | 3, 4 |&#10;| `ModbusWriteBits` | Write coils | 5, 15 |&#10;| `ModbusWriteRegisters` | Write holding registers | 6, 16 |&#10;&#10;Connect an instance of this FB to `Client` of a request FB. One instance can serve any number of request FBs. Requests go out one at a time, in the order they were made.&#10;&#10;## Notes&#10;&#10;- If no response arrives within `ResponseTimeout`, the request is sent up to `Retries` more times. If there is still no response, the request FB reports `TimedOut`. A `ResponseTimeout` of 0 means 1 second.&#10;- `Error` is a connection error. It stays TRUE until the connection is restored. Request errors are reported by the request FBs.&#10;- Call the request FBs in the same task as this FB.&#10;" createdTime="2026-12-22 18:29:26" modifyTime="2026-12-22 18:29:27">
+            <Variables>
+                <Variable name="Enable" section="VarInput" data_type="BOOL" comment="Keeps the connection while TRUE">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="Host" section="VarInput" data_type="STRING" comment="IPv4 address of the server">
+                    <AllowDataTypes>STRING</AllowDataTypes>
+                </Variable>
+                <Variable name="Port" section="VarInput" data_type="UINT" initialize="502">
+                    <AllowDataTypes>UINT</AllowDataTypes>
+                </Variable>
+                <Variable name="ConnectTimeout" section="VarInput" data_type="TIME" initialize="T#5s_0ms">
+                    <AllowDataTypes>TIME</AllowDataTypes>
+                </Variable>
+                <Variable name="ReconnectTime" section="VarInput" data_type="TIME" initialize="T#3s_0ms" comment="Time to wait before reconnecting">
+                    <AllowDataTypes>TIME</AllowDataTypes>
+                </Variable>
+                <Variable name="ResponseTimeout" section="VarInput" data_type="TIME" initialize="T#1s_0ms" comment="Time to wait for the response to one request">
+                    <AllowDataTypes>TIME</AllowDataTypes>
+                </Variable>
+                <Variable name="Retries" section="VarInput" data_type="UINT" initialize="2" comment="Number of times to resend when there is no response">
+                    <AllowDataTypes>UINT</AllowDataTypes>
+                </Variable>
+                <Variable name="Connected" section="VarOutput" data_type="BOOL">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="Error" section="VarOutput" data_type="BOOL" comment="Stays TRUE until the connection is restored">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="ErrorID" section="VarOutput" data_type="TcpError">
+                    <AllowDataTypes>MXOn.TcpError</AllowDataTypes>
+                </Variable>
+                <Variable name="tcp" section="Var" data_type="TcpClient">
+                    <AllowDataTypes>MXOn.TcpClient</AllowDataTypes>
+                </Variable>
+                <Variable name="serving" section="Var" data_type="UDINT" comment="Ticket being served now">
+                    <AllowDataTypes>UDINT</AllowDataTypes>
+                </Variable>
+                <Variable name="next" section="Var" data_type="UDINT" comment="Next ticket to hand out">
+                    <AllowDataTypes>UDINT</AllowDataTypes>
+                </Variable>
+                <Variable name="seenAt" section="Var" data_type="LINT" comment="When the FB of the current request was last called">
+                    <AllowDataTypes>LINT</AllowDataTypes>
+                </Variable>
+                <Variable name="calledAt" section="Var" data_type="LINT">
+                    <AllowDataTypes>LINT</AllowDataTypes>
+                </Variable>
+                <Variable name="timeout" section="Var" data_type="LINT">
+                    <AllowDataTypes>LINT</AllowDataTypes>
+                </Variable>
+                <Variable name="retryCount" section="Var" data_type="UINT">
+                    <AllowDataTypes>UINT</AllowDataTypes>
+                </Variable>
+                <Variable name="transaction" section="Var" data_type="UINT">
+                    <AllowDataTypes>UINT</AllowDataTypes>
+                </Variable>
+                <Variable name="isWaiting" section="Var" data_type="BOOL">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="isConnected" section="Var" data_type="BOOL">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="isBroken" section="Var" data_type="BOOL" comment="Malformed data arrived in this scan and the connection was closed">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="response" section="Var" data_type="BYTE">
+                    <Array dimension="1">
+                        <Dimension begin="0" end="252"/>
+                    </Array>
+                    <AllowDataTypes>BYTE</AllowDataTypes>
+                </Variable>
+                <Variable name="responseLength" section="Var" data_type="DINT">
+                    <AllowDataTypes>DINT</AllowDataTypes>
+                </Variable>
+                <Variable name="rx" section="Var" data_type="BYTE">
+                    <Array dimension="1">
+                        <Dimension begin="0" end="259"/>
+                    </Array>
+                    <AllowDataTypes>BYTE</AllowDataTypes>
+                </Variable>
+                <Variable name="rxLength" section="Var" data_type="DINT">
+                    <AllowDataTypes>DINT</AllowDataTypes>
+                </Variable>
+            </Variables>
+            <Logic/>
+        </FunctionBlock>
+    </FunctionBlocks>
+</MulinCreatorProject>

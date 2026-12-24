@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MulinCreatorProject>
+<MulinCreatorProject software_version="1.0.12.9743" category="LIB" project_name="MxonTcpClient" author="MXOn Corporation" createdTime="2026-12-22 14:32:14" memo="">
+    <SecretData>306138bc4c7848f9e9a1423a0fe2a9cb650658ee4eed90f5</SecretData>
+    <Files>
+        <Pou>
+            <Fbs>
+                <Fb name="TcpClient">
+                    <File>TcpClient.xml</File>
+                    <File>TcpClient_main.cpp</File>
+                    <File>TcpClient_Send.cpp</File>
+                    <File>TcpClient_Receive.cpp</File>
+                </Fb>
+            </Fbs>
+        </Pou>
+        <Dut>
+            <Enums>
+                <Enum name="TcpFrameMode"/>
+            </Enums>
+        </Dut>
+    </Files>
+    <TestApp file="Test/TestApp.xml"/>
+    <LibraryReferences>
+        <Reference name="MxonTcpSocket" version="1.0.0"/>
+    </LibraryReferences>
+    <Library name="MxonTcpClient" version="1.0.0" author="MXOn Corporation" description="TCP client that keeps the connection, reconnects and splits received data into messages">
+        <Target platform="windows-pc" layout="Aligned"/>
+        <Target platform="windows-pc" layout="Unaligned"/>
+        <Target platform="linux-pc" layout="Aligned"/>
+        <Target platform="linux-pc" layout="Unaligned"/>
+        <Target platform="top" layout="Aligned"/>
+        <Target platform="mio" layout="Aligned"/>
+    </Library>
+</MulinCreatorProject>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MulinCreatorProject>
+<MulinCreatorProject>
+    <Duts>
+        <Dut id="32768" data_type_kind="Enumeration" name="ModbusBitArea" namespace="MXOn" description="Area to read bits from" public="true" members_data_type="64" members_data_name="INT">
+            <Members>
+                <Member name="Coils" value="1" comment="Read/write bits (0xxxx)"/>
+                <Member name="DiscreteInputs" value="2" comment="Read-only bits (1xxxx)"/>
+            </Members>
+        </Dut>
+    </Duts>
+</MulinCreatorProject>

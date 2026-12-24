@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MulinCreatorProject>
+<MulinCreatorProject>
+    <Tasks>
+        <Task id="1" name="MainTask" type="Main" priority="0" comment="" prg="12289">
+            <Trigger type="Interval" interval="10" unit="ms"/>
+            <Watchdog enabled="true" time="10000" unit="ms" sensitivity="1" action="Stop"/>
+        </Task>
+    </Tasks>
+</MulinCreatorProject>

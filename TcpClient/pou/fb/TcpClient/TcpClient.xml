@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MulinCreatorProject>
+<MulinCreatorProject>
+    <FunctionBlocks>
+        <FunctionBlock id="20480" name="TcpClient" namespace="MXOn" type="FB" description="Keeps a TCP connection to one server. Call once every scan" codeLanguage="Cxx" public="true" help="# TcpClient&#10;&#10;A client that keeps a TCP connection to one server. It reconnects by itself when the connection is lost, and splits received data into messages.&#10;&#10;**Call it once every scan.** No call ever blocks the scan.&#10;&#10;## Two ways to exchange data&#10;&#10;| Data | Send | Receive |&#10;|---|---|---|&#10;| Bytes | Method `Send(Data, Length)` | Method `Receive(Data)` in the scan where `NewData` is TRUE |&#10;| String | Set `TxText` and turn `TxTrigger` TRUE | `RxText` in the scan where `NewData` is TRUE |&#10;&#10;Both ways handle the same data. Use bytes for data that contains 0x00 or is longer than 255 bytes. `RxText` leaves out 0x00 and cuts off the rest.&#10;&#10;## Splitting received data&#10;&#10;TCP does not keep message boundaries. Data sent at once can arrive in pieces, and data sent separately can arrive joined together. `FrameMode` selects how to split it.&#10;&#10;| `FrameMode` | Unit delivered |&#10;|---|---|&#10;| `TcpFrameMode#Stream` (default) | As it arrives |&#10;| `TcpFrameMode#ToTerminator` | Up to `Terminator`, without the terminator itself. The default is CR LF (`&quot;$R$N&quot;`) |&#10;| `TcpFrameMode#FixedLength` | `FrameLength` bytes at a time |&#10;&#10;- Only one message is delivered per scan. A message that arrived joined to it is delivered in the next scan.&#10;- A message can be up to 4096 bytes. If 4096 bytes arrive without a terminator, they are delivered as one message.&#10;&#10;## Notes&#10;&#10;- `Error` stays TRUE until the connection is restored. It does not flicker during reconnection attempts.&#10;- Changing `Host` or `Port` disconnects at once and connects to the new server.&#10;- `TxTrigger` sends only on a rising edge while connected. An edge before the connection is made is not sent later.&#10;- `TxDone` is TRUE for one scan when this device has sent all of `TxText`. It does not mean that the server received it. Nothing is sent, and `TxDone` stays FALSE, if there is no connection, the text is empty, or the unsent data would exceed 64 KB. Turn `TxTrigger` TRUE again only after `TxDone`.&#10;- If `ConnectTimeout` is 0, it waits until the operating system gives up.&#10;- If the PLC runs again after being stopped for more than 10 seconds, the data received meanwhile is dropped and the connection is made again.&#10;- If the server disappears silently, for example because a cable is unplugged, `TimedOut` is reported after about 20 seconds and it reconnects.&#10;" createdTime="2026-12-22 14:32:16" modifyTime="2026-12-22 14:37:17">
+            <Variables>
+                <Variable name="Enable" section="VarInput" data_type="BOOL" comment="Keeps the connection while TRUE">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="Host" section="VarInput" data_type="STRING" comment="IPv4 address of the server">
+                    <AllowDataTypes>STRING</AllowDataTypes>
+                </Variable>
+                <Variable name="Port" section="VarInput" data_type="UINT">
+                    <AllowDataTypes>UINT</AllowDataTypes>
+                </Variable>
+                <Variable name="ConnectTimeout" section="VarInput" data_type="TIME" initialize="T#5s_0ms">
+                    <AllowDataTypes>TIME</AllowDataTypes>
+                </Variable>
+                <Variable name="ReconnectTime" section="VarInput" data_type="TIME" initialize="T#3s_0ms" comment="Time to wait before reconnecting">
+                    <AllowDataTypes>TIME</AllowDataTypes>
+                </Variable>
+                <Variable name="TxTrigger" section="VarInput" data_type="BOOL" initialize="FALSE" comment="A rising edge sends TxText">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="TxText" section="VarInput" data_type="STRING" initialize="&quot;&quot;">
+                    <AllowDataTypes>STRING</AllowDataTypes>
+                </Variable>
+                <Variable name="FrameMode" section="VarInput" data_type="TcpFrameMode" initialize="Stream">
+                    <AllowDataTypes>MXOn.TcpFrameMode</AllowDataTypes>
+                </Variable>
+                <Variable name="Terminator" section="VarInput" data_type="STRING" initialize="&quot;$R$N&quot;" comment="Characters that end a message in ToTerminator mode">
+                    <AllowDataTypes>STRING</AllowDataTypes>
+                </Variable>
+                <Variable name="FrameLength" section="VarInput" data_type="UINT" initialize="1" comment="Number of bytes for FixedLength, 1 to 4096">
+                    <AllowDataTypes>UINT</AllowDataTypes>
+                </Variable>
+                <Variable name="Connected" section="VarOutput" data_type="BOOL">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="Sending" section="VarOutput" data_type="BOOL" comment="Some data has not been sent yet">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="TxDone" section="VarOutput" data_type="BOOL" comment="TRUE only in the scan where all of TxText has been sent">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="Error" section="VarOutput" data_type="BOOL" comment="Stays TRUE until the connection is restored">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="ErrorID" section="VarOutput" data_type="TcpError">
+                    <AllowDataTypes>MXOn.TcpError</AllowDataTypes>
+                </Variable>
+                <Variable name="NewData" section="VarOutput" data_type="BOOL" comment="TRUE only in the scan where data arrived">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="RxText" section="VarOutput" data_type="STRING">
+                    <AllowDataTypes>STRING</AllowDataTypes>
+                </Variable>
+                <Variable name="RxLength" section="VarOutput" data_type="DINT" comment="Number of bytes received. This is the actual length even if RxText is cut off">
+                    <AllowDataTypes>DINT</AllowDataTypes>
+                </Variable>
+                <Variable name="tcp" section="Var" data_type="TcpSocket">
+                    <AllowDataTypes>MXOn.TcpSocket</AllowDataTypes>
+                </Variable>
+                <Variable name="openHost" section="Var" data_type="STRING">
+                    <AllowDataTypes>STRING</AllowDataTypes>
+                </Variable>
+                <Variable name="openPort" section="Var" data_type="UINT">
+                    <AllowDataTypes>UINT</AllowDataTypes>
+                </Variable>
+                <Variable name="isOpen" section="Var" data_type="BOOL">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="isWaiting" section="Var" data_type="BOOL">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="lastTrigger" section="Var" data_type="BOOL">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="isTextSending" section="Var" data_type="BOOL">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="openedAt" section="Var" data_type="LINT">
+                    <AllowDataTypes>LINT</AllowDataTypes>
+                </Variable>
+                <Variable name="failedAt" section="Var" data_type="LINT">
+                    <AllowDataTypes>LINT</AllowDataTypes>
+                </Variable>
+                <Variable name="calledAt" section="Var" data_type="LINT">
+                    <AllowDataTypes>LINT</AllowDataTypes>
+                </Variable>
+                <Variable name="lastError" section="Var" data_type="TcpError">
+                    <AllowDataTypes>MXOn.TcpError</AllowDataTypes>
+                </Variable>
+                <Variable name="pending" section="Var" data_type="BYTE">
+                    <Array dimension="1">
+                        <Dimension begin="0" end="4095"/>
+                    </Array>
+                    <AllowDataTypes>BYTE</AllowDataTypes>
+                </Variable>
+                <Variable name="pendingLength" section="Var" data_type="DINT">
+                    <AllowDataTypes>DINT</AllowDataTypes>
+                </Variable>
+                <Variable name="frameLen" section="Var" data_type="DINT">
+                    <AllowDataTypes>DINT</AllowDataTypes>
+                </Variable>
+                <Variable name="frameEnd" section="Var" data_type="DINT">
+                    <AllowDataTypes>DINT</AllowDataTypes>
+                </Variable>
+            </Variables>
+            <Logic/>
+            <Methods>
+                <Method id="-1" name="Send" type="FC" description="Accepts all of the data or none of it. What could not be sent yet is sent in the following scans" codeLanguage="Cxx" createdTime="2026-12-22 14:32:17" modifyTime="2026-12-22 14:32:18" return_type="BOOL" access="PUBLIC">
+                    <Variables>
+                        <Variable name="Send" section="VarReturn" data_type="BOOL">
+                            <AllowDataTypes>BOOL</AllowDataTypes>
+                        </Variable>
+                        <Variable name="Data" section="VarInOut" data_type="BYTE">
+                            <Array dimension="1" variableLength="true"/>
+                            <AllowDataTypes>BYTE</AllowDataTypes>
+                        </Variable>
+                        <Variable name="Length" section="VarInput" data_type="DINT" comment="Number of bytes to send, starting at the first element">
+                            <AllowDataTypes>DINT</AllowDataTypes>
+                        </Variable>
+                    </Variables>
+                    <Logic/>
+                </Method>
+                <Method id="-1" name="Receive" type="FC" description="Copies the data that arrived in this scan and returns the number of bytes, or 0 if there is none" codeLanguage="Cxx" createdTime="2026-12-22 14:32:18" modifyTime="2026-12-22 14:32:18" return_type="DINT" access="PUBLIC">
+                    <Variables>
+                        <Variable name="Receive" section="VarReturn" data_type="DINT">
+                            <AllowDataTypes>DINT</AllowDataTypes>
+                        </Variable>
+                        <Variable name="Data" section="VarInOut" data_type="BYTE">
+                            <Array dimension="1" variableLength="true"/>
+                            <AllowDataTypes>BYTE</AllowDataTypes>
+                        </Variable>
+                    </Variables>
+                    <Logic/>
+                </Method>
+            </Methods>
+        </FunctionBlock>
+    </FunctionBlocks>
+</MulinCreatorProject>

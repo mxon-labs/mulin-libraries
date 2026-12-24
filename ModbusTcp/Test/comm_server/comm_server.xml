@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MulinCreatorProject>
+<MulinCreatorProject>
+    <CommServers>
+        <CommServer type="ModbusTcp" name="ModbusTcpServer1">
+            <Modbus port="15612">
+                <Area type="Coil" address="%MB0" length="1100" description=""/>
+                <Area type="DiscreteInput" address="%MB0" length="1100" description=""/>
+                <Area type="InputRegister" address="%MW1000" length="200" description=""/>
+                <Area type="HoldingRegister" address="%MW1000" length="200" description=""/>
+            </Modbus>
+        </CommServer>
+    </CommServers>
+</MulinCreatorProject>

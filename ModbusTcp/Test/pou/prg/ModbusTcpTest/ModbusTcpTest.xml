@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MulinCreatorProject>
+<MulinCreatorProject>
+    <Programs>
+        <Program id="12289" name="ModbusTcpTest" type="PRG" description="" codeLanguage="Cxx" createdTime="2026-12-22 18:31:13" modifyTime="2026-12-22 18:31:13">
+            <Variables>
+                <Variable name="Host" section="Var" data_type="STRING" initialize="&quot;127.0.0.1&quot;" comment="Address where the test peer runs">
+                    <AllowDataTypes>STRING</AllowDataTypes>
+                </Variable>
+                <Variable name="BasePort" section="Var" data_type="UINT" initialize="15600">
+                    <AllowDataTypes>UINT</AllowDataTypes>
+                </Variable>
+                <Variable name="HasServer" section="Var" data_type="BOOL" initialize="FALSE" comment="TRUE if a MODBUS TCP Server runs on this device. The simulator has none">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="Done" section="Var" data_type="BOOL">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="Passed" section="Var" data_type="BOOL">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="Results" section="Var" data_type="INT" comment="1 passed, 2 skipped, 0 running, negative: the step that failed">
+                    <Array dimension="1">
+                        <Dimension begin="1" end="12"/>
+                    </Array>
+                    <AllowDataTypes>INT</AllowDataTypes>
+                </Variable>
+                <Variable name="steps" section="Var" data_type="INT">
+                    <Array dimension="1">
+                        <Dimension begin="1" end="12"/>
+                    </Array>
+                    <AllowDataTypes>INT</AllowDataTypes>
+                </Variable>
+                <Variable name="marks" section="Var" data_type="LINT">
+                    <Array dimension="1">
+                        <Dimension begin="1" end="12"/>
+                    </Array>
+                    <AllowDataTypes>LINT</AllowDataTypes>
+                </Variable>
+                <Variable name="counts" section="Var" data_type="DINT">
+                    <Array dimension="1">
+                        <Dimension begin="1" end="12"/>
+                    </Array>
+                    <AllowDataTypes>DINT</AllowDataTypes>
+                </Variable>
+                <Variable name="isFired" section="Var" data_type="BOOL">
+                    <Array dimension="1">
+                        <Dimension begin="1" end="12"/>
+                    </Array>
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="startedAt" section="Var" data_type="LINT">
+                    <AllowDataTypes>LINT</AllowDataTypes>
+                </Variable>
+                <Variable name="clients" section="Var" data_type="ModbusTcpClient">
+                    <Array dimension="1">
+                        <Dimension begin="1" end="12"/>
+                    </Array>
+                    <AllowDataTypes>MXOn.ModbusTcpClient</AllowDataTypes>
+                </Variable>
+                <Variable name="readBits" section="Var" data_type="ModbusReadBits">
+                    <Array dimension="1">
+                        <Dimension begin="1" end="3"/>
+                    </Array>
+                    <AllowDataTypes>MXOn.ModbusReadBits</AllowDataTypes>
+                </Variable>
+                <Variable name="readRegisters" section="Var" data_type="ModbusReadRegisters">
+                    <Array dimension="1">
+                        <Dimension begin="1" end="12"/>
+                    </Array>
+                    <AllowDataTypes>MXOn.ModbusReadRegisters</AllowDataTypes>
+                </Variable>
+                <Variable name="writeBits" section="Var" data_type="ModbusWriteBits">
+                    <Array dimension="1">
+                        <Dimension begin="1" end="3"/>
+                    </Array>
+                    <AllowDataTypes>MXOn.ModbusWriteBits</AllowDataTypes>
+                </Variable>
+                <Variable name="writeRegisters" section="Var" data_type="ModbusWriteRegisters">
+                    <Array dimension="1">
+                        <Dimension begin="1" end="12"/>
+                    </Array>
+                    <AllowDataTypes>MXOn.ModbusWriteRegisters</AllowDataTypes>
+                </Variable>
+                <Variable name="queued" section="Var" data_type="ModbusReadRegisters">
+                    <Array dimension="1">
+                        <Dimension begin="1" end="4"/>
+                    </Array>
+                    <AllowDataTypes>MXOn.ModbusReadRegisters</AllowDataTypes>
+                </Variable>
+            </Variables>
+            <Logic/>
+            <UsingNamespaces>
+                <Namespace name="MXOn"/>
+            </UsingNamespaces>
+        </Program>
+    </Programs>
+</MulinCreatorProject>

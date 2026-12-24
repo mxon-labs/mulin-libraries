@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MulinCreatorProject>
+<MulinCreatorProject software_version="1.0.12.9743" category="LIBTEST" project_name="MxonTcpSocket" author="MXOn Corporation" createdTime="2026-12-22 14:28:01" memo="">
+    <SecretData>1e05829f95a1b001de6a7cf1ac1d533943d8eef4e2f7e458</SecretData>
+    <Files>
+        <Pou>
+            <Prgs>
+                <Prg name="TcpSocketTest">
+                    <File>TcpSocketTest.xml</File>
+                    <File>TcpSocketTest_main.cpp</File>
+                </Prg>
+            </Prgs>
+        </Pou>
+        <Vars>
+            <Var name="Global"/>
+            <Var name="System"/>
+        </Vars>
+        <Tasks>
+            <Task name="MainTask"/>
+        </Tasks>
+        <Dev/>
+    </Files>
+    <Device device_code="1001"/>
+    <Online interface="Ethernet">
+        <Ethernet ipAddress="127.0.0.1" secondaryIpAddress="127.0.0.1"/>
+    </Online>
+    <Options>
+        <PowerOnMode value="Program"/>
+        <RetainCheckpointInterval value="10000"/>
+        <MemoryLayout value="Aligned"/>
+        <MvdpAnonymousGroup value="hmi"/>
+    </Options>
+</MulinCreatorProject>

@@ -1,0 +1,3 @@
+# Keep line endings as committed. Each library folder sets CRLF for the files that MuLiN Creator saves.
+* -text
+*.mlz binary

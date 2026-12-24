@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MulinCreatorProject>
+<MulinCreatorProject>
+    <Duts>
+        <Dut id="32771" data_type_kind="Struct" name="ModbusRequest" namespace="MXOn" description="Progress of one request">
+            <Members>
+                <Member name="lastTrigger" data_type="BOOL" comment=""/>
+                <Member name="step" data_type="INT" comment=""/>
+                <Member name="client" data_type="ULINT" comment=""/>
+                <Member name="ticket" data_type="UDINT" comment=""/>
+                <Member name="sentCount" data_type="UDINT" comment=""/>
+                <Member name="sentAt" data_type="LINT" comment=""/>
+                <Member name="error" data_type="ModbusError" comment=""/>
+                <Member name="exception" data_type="BYTE" comment=""/>
+                <Member name="unit" data_type="USINT" comment=""/>
+                <Member name="pdu" data_type="BYTE" comment="">
+                    <Array dimension="1">
+                        <Dimension begin="0" end="252"/>
+                    </Array>
+                </Member>
+                <Member name="pduLength" data_type="DINT" comment=""/>
+            </Members>
+        </Dut>
+    </Duts>
+</MulinCreatorProject>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MulinCreatorProject>
+<MulinCreatorProject>
+    <Programs>
+        <Program id="12289" name="TcpSocketTest" type="PRG" description="" codeLanguage="Cxx" createdTime="2026-12-22 14:37:12" modifyTime="2026-12-22 14:37:13">
+            <Variables>
+                <Variable name="Host" section="Var" data_type="STRING" initialize="&quot;127.0.0.1&quot;" comment="Address where the test peer runs">
+                    <AllowDataTypes>STRING</AllowDataTypes>
+                </Variable>
+                <Variable name="BasePort" section="Var" data_type="UINT" initialize="15600">
+                    <AllowDataTypes>UINT</AllowDataTypes>
+                </Variable>
+                <Variable name="Done" section="Var" data_type="BOOL">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="Passed" section="Var" data_type="BOOL">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="Results" section="Var" data_type="INT" comment="1 passed, 0 running, negative: the step that failed">
+                    <Array dimension="1">
+                        <Dimension begin="1" end="10"/>
+                    </Array>
+                    <AllowDataTypes>INT</AllowDataTypes>
+                </Variable>
+                <Variable name="steps" section="Var" data_type="INT">
+                    <Array dimension="1">
+                        <Dimension begin="1" end="10"/>
+                    </Array>
+                    <AllowDataTypes>INT</AllowDataTypes>
+                </Variable>
+                <Variable name="marks" section="Var" data_type="LINT">
+                    <Array dimension="1">
+                        <Dimension begin="1" end="10"/>
+                    </Array>
+                    <AllowDataTypes>LINT</AllowDataTypes>
+                </Variable>
+                <Variable name="counts" section="Var" data_type="DINT">
+                    <Array dimension="1">
+                        <Dimension begin="1" end="10"/>
+                    </Array>
+                    <AllowDataTypes>DINT</AllowDataTypes>
+                </Variable>
+                <Variable name="sums" section="Var" data_type="UDINT">
+                    <Array dimension="1">
+                        <Dimension begin="1" end="10"/>
+                    </Array>
+                    <AllowDataTypes>UDINT</AllowDataTypes>
+                </Variable>
+                <Variable name="startedAt" section="Var" data_type="LINT">
+                    <AllowDataTypes>LINT</AllowDataTypes>
+                </Variable>
+                <Variable name="sockets" section="Var" data_type="TcpSocket">
+                    <Array dimension="1">
+                        <Dimension begin="1" end="30"/>
+                    </Array>
+                    <AllowDataTypes>MXOn.TcpSocket</AllowDataTypes>
+                </Variable>
+            </Variables>
+            <Logic/>
+            <UsingNamespaces>
+                <Namespace name="MXOn"/>
+            </UsingNamespaces>
+        </Program>
+    </Programs>
+</MulinCreatorProject>

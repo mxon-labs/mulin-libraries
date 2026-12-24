@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MulinCreatorProject>
+<MulinCreatorProject software_version="1.0.12.9743" category="LIBTEST" project_name="MxonModbusTcp" author="MXOn Corporation" createdTime="2026-12-22 18:29:25" memo="">
+    <SecretData>9e1510f97974c340bbb4faa609f280e5b91fd1b10d4b2ab0</SecretData>
+    <Files>
+        <Pou>
+            <Prgs>
+                <Prg name="ModbusTcpTest">
+                    <File>ModbusTcpTest.xml</File>
+                    <File>ModbusTcpTest_main.cpp</File>
+                </Prg>
+            </Prgs>
+        </Pou>
+        <Vars>
+            <Var name="Global"/>
+            <Var name="System"/>
+        </Vars>
+        <Tasks>
+            <Task name="MainTask"/>
+        </Tasks>
+        <Dev/>
+        <CommServer/>
+    </Files>
+    <Device device_code="1001"/>
+    <Online interface="Ethernet">
+        <Ethernet ipAddress="127.0.0.1" secondaryIpAddress="127.0.0.1"/>
+    </Online>
+    <Options>
+        <PowerOnMode value="Program"/>
+        <RetainCheckpointInterval value="10000"/>
+        <MemoryLayout value="Aligned"/>
+        <MvdpAnonymousGroup value="hmi"/>
+    </Options>
+</MulinCreatorProject>

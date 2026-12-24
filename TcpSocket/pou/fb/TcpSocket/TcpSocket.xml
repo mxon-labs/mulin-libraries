@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MulinCreatorProject>
+<MulinCreatorProject>
+    <FunctionBlocks>
+        <FunctionBlock id="20480" name="TcpSocket" namespace="MXOn" type="FB" description="One TCP connection. Call once every scan" codeLanguage="Cxx" public="true" help="# TcpSocket&#10;&#10;A building block for one TCP connection. Use it when you want to decide yourself when to open and close the connection. To keep a connection and reconnect automatically, use `MXOn.TcpClient`.&#10;&#10;**Call it once every scan.** That is when it advances the connection, sends remaining data and checks for disconnection. No call ever blocks the scan.&#10;&#10;## How to use&#10;&#10;1. Call `Connect(Host, Port)` once. If it returns FALSE, see `ErrorID`.&#10;2. When `Connected` turns TRUE, use `Send` and `Receive`.&#10;3. When finished, call `Close()`.&#10;&#10;## Notes&#10;&#10;- **There is no connection timeout.** `Connecting` stays TRUE for a long time if the other side does not respond. Measure the time and call `Close()` if needed.&#10;- `Send` accepts all of the data or none of it. It returns FALSE if the unsent data would exceed 64 KB. `Sending` tells whether everything has been sent.&#10;- TCP does not keep message boundaries. Data sent at once can arrive in pieces, and data sent separately can arrive joined together.&#10;- Data sent before the other side disconnected can still be read with `Receive`. `Error` turns TRUE after that.&#10;- If the other side disappears silently, for example because a cable is unplugged, `TimedOut` is reported after about 20 seconds.&#10;- The library can open up to 256 connections in total. Beyond that, it reports `NoResource`.&#10;- A download or reset closes all open connections.&#10;" createdTime="2026-12-22 14:28:02" modifyTime="2026-12-22 14:28:03">
+            <Variables>
+                <Variable name="Connecting" section="VarOutput" data_type="BOOL" comment="Waiting for the other side to respond">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="Connected" section="VarOutput" data_type="BOOL" comment="Connected">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="Sending" section="VarOutput" data_type="BOOL" comment="Some data has not been sent yet">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="Error" section="VarOutput" data_type="BOOL" comment="The last connection had an error. Cleared by the next Connect">
+                    <AllowDataTypes>BOOL</AllowDataTypes>
+                </Variable>
+                <Variable name="ErrorID" section="VarOutput" data_type="TcpError" comment="Reason for Error">
+                    <AllowDataTypes>MXOn.TcpError</AllowDataTypes>
+                </Variable>
+                <Variable name="slot" section="Var" data_type="DINT">
+                    <AllowDataTypes>DINT</AllowDataTypes>
+                </Variable>
+                <Variable name="ticket" section="Var" data_type="UDINT">
+                    <AllowDataTypes>UDINT</AllowDataTypes>
+                </Variable>
+            </Variables>
+            <Logic/>
+            <Methods>
+                <Method id="-1" name="Connect" type="FC" description="Starts connecting. Returns FALSE if the address is invalid or a connection is already open" codeLanguage="Cxx" createdTime="2026-12-22 14:28:03" modifyTime="2026-12-22 14:28:04" return_type="BOOL" access="PUBLIC">
+                    <Variables>
+                        <Variable name="Connect" section="VarReturn" data_type="BOOL">
+                            <AllowDataTypes>BOOL</AllowDataTypes>
+                        </Variable>
+                        <Variable name="Host" section="VarInput" data_type="STRING" comment="IPv4 address">
+                            <AllowDataTypes>STRING</AllowDataTypes>
+                        </Variable>
+                        <Variable name="Port" section="VarInput" data_type="UINT">
+                            <AllowDataTypes>UINT</AllowDataTypes>
+                        </Variable>
+                    </Variables>
+                    <Logic/>
+                </Method>
+                <Method id="-1" name="Close" type="FC" description="Closes at once. Data not sent yet is dropped" codeLanguage="Cxx" createdTime="2026-12-22 14:28:04" modifyTime="2026-12-22 14:28:04" access="PUBLIC">
+                    <Variables/>
+                    <Logic/>
+                </Method>
+                <Method id="-1" name="Send" type="FC" description="Accepts all of the data or none of it. What could not be sent yet is sent in the following scans" codeLanguage="Cxx" createdTime="2026-12-22 14:28:04" modifyTime="2026-12-22 14:28:04" return_type="BOOL" access="PUBLIC">
+                    <Variables>
+                        <Variable name="Send" section="VarReturn" data_type="BOOL">
+                            <AllowDataTypes>BOOL</AllowDataTypes>
+                        </Variable>
+                        <Variable name="Data" section="VarInOut" data_type="BYTE">
+                            <Array dimension="1" variableLength="true"/>
+                            <AllowDataTypes>BYTE</AllowDataTypes>
+                        </Variable>
+                        <Variable name="Length" section="VarInput" data_type="DINT" comment="Number of bytes to send, starting at the first element">
+                            <AllowDataTypes>DINT</AllowDataTypes>
+                        </Variable>
+                    </Variables>
+                    <Logic/>
+                </Method>
+                <Method id="-1" name="Receive" type="FC" description="Moves received bytes into Data and returns the number of bytes, or 0 if there is none" codeLanguage="Cxx" createdTime="2026-12-22 14:28:05" modifyTime="2026-12-22 14:28:05" return_type="DINT" access="PUBLIC">
+                    <Variables>
+                        <Variable name="Receive" section="VarReturn" data_type="DINT">
+                            <AllowDataTypes>DINT</AllowDataTypes>
+                        </Variable>
+                        <Variable name="Data" section="VarInOut" data_type="BYTE">
+                            <Array dimension="1" variableLength="true"/>
+                            <AllowDataTypes>BYTE</AllowDataTypes>
+                        </Variable>
+                    </Variables>
+                    <Logic/>
+                </Method>
+                <Method id="-1" name="SendText" type="FC" description="Sends a string" codeLanguage="Cxx" createdTime="2026-12-22 14:28:05" modifyTime="2026-12-22 14:28:05" return_type="BOOL" access="PUBLIC">
+                    <Variables>
+                        <Variable name="SendText" section="VarReturn" data_type="BOOL">
+                            <AllowDataTypes>BOOL</AllowDataTypes>
+                        </Variable>
+                        <Variable name="Text" section="VarInput" data_type="STRING">
+                            <AllowDataTypes>STRING</AllowDataTypes>
+                        </Variable>
+                    </Variables>
+                    <Logic/>
+                </Method>
+                <Method id="-1" name="ReceiveText" type="FC" description="Receives as a string. 0x00 is skipped" codeLanguage="Cxx" createdTime="2026-12-22 14:28:06" modifyTime="2026-12-22 14:28:06" return_type="DINT" access="PUBLIC">
+                    <Variables>
+                        <Variable name="ReceiveText" section="VarReturn" data_type="DINT">
+                            <AllowDataTypes>DINT</AllowDataTypes>
+                        </Variable>
+                        <Variable name="Text" section="VarInOut" data_type="STRING">
+                            <AllowDataTypes>STRING</AllowDataTypes>
+                        </Variable>
+                    </Variables>
+                    <Logic/>
+                </Method>
+            </Methods>
+        </FunctionBlock>
+    </FunctionBlocks>
+</MulinCreatorProject>

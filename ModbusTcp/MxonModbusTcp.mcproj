@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MulinCreatorProject>
+<MulinCreatorProject software_version="1.0.12.9743" category="LIB" project_name="MxonModbusTcp" author="MXOn Corporation" createdTime="2026-12-22 18:29:25" memo="">
+    <SecretData>9e1510f97974c340bbb4faa609f280e5b91fd1b10d4b2ab0</SecretData>
+    <Files>
+        <Pou>
+            <Fbs>
+                <Fb name="ModbusTcpClient">
+                    <File>ModbusTcpClient.xml</File>
+                    <File>ModbusTcpClient_main.cpp</File>
+                    <File>ModbusExchange.h</File>
+                    <File>ModbusExchange.cpp</File>
+                </Fb>
+                <Fb name="ModbusReadBits">
+                    <File>ModbusReadBits.xml</File>
+                    <File>ModbusReadBits_main.cpp</File>
+                </Fb>
+                <Fb name="ModbusReadRegisters">
+                    <File>ModbusReadRegisters.xml</File>
+                    <File>ModbusReadRegisters_main.cpp</File>
+                </Fb>
+                <Fb name="ModbusWriteBits">
+                    <File>ModbusWriteBits.xml</File>
+                    <File>ModbusWriteBits_main.cpp</File>
+                </Fb>
+                <Fb name="ModbusWriteRegisters">
+                    <File>ModbusWriteRegisters.xml</File>
+                    <File>ModbusWriteRegisters_main.cpp</File>
+                </Fb>
+            </Fbs>
+        </Pou>
+        <Dut>
+            <Structs>
+                <Struct name="ModbusRequest"/>
+            </Structs>
+            <Enums>
+                <Enum name="ModbusBitArea"/>
+                <Enum name="ModbusRegisterArea"/>
+                <Enum name="ModbusError"/>
+            </Enums>
+        </Dut>
+    </Files>
+    <TestApp file="Test/TestApp.xml"/>
+    <LibraryReferences>
+        <Reference name="MxonTcpClient" version="1.0.0"/>
+    </LibraryReferences>
+    <Library name="MxonModbusTcp" version="1.0.0" author="MXOn Corporation" description="Modbus TCP client that sends requests one at a time over a single connection">
+        <Target platform="windows-pc" layout="Aligned"/>
+        <Target platform="windows-pc" layout="Unaligned"/>
+        <Target platform="linux-pc" layout="Aligned"/>
+        <Target platform="linux-pc" layout="Unaligned"/>
+        <Target platform="top" layout="Aligned"/>
+        <Target platform="mio" layout="Aligned"/>
+    </Library>
+</MulinCreatorProject>

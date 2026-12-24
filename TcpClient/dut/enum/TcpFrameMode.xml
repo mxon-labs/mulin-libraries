@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MulinCreatorProject>
+<MulinCreatorProject>
+    <Duts>
+        <Dut id="32768" data_type_kind="Enumeration" name="TcpFrameMode" namespace="MXOn" description="How received data is split into messages" public="true" members_data_type="64" members_data_name="INT">
+            <Members>
+                <Member name="Stream" value="0" comment="As it arrives"/>
+                <Member name="ToTerminator" value="1" comment="Up to Terminator"/>
+                <Member name="FixedLength" value="2" comment="FrameLength bytes at a time"/>
+            </Members>
+        </Dut>
+    </Duts>
+</MulinCreatorProject>
