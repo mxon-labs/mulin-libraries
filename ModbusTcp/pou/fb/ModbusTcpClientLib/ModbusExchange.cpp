@@ -10,12 +10,12 @@ namespace {
 
 enum Step { Idle, Running, Finished };
 
-mulin::ULINT getAddress(const ModbusTcpClient &client)
+mulin::ULINT getAddress(const ModbusTcpClientLib &client)
 {
     return static_cast<mulin::ULINT>(reinterpret_cast<std::uintptr_t>(&client));
 }
 
-bool send(const ModbusRequest &request, ModbusTcpClient &client)
+bool send(const ModbusRequest &request, ModbusTcpClientLib &client)
 {
     ++client.transaction;
     mulin::ARRAY<mulin::BYTE, mulin::range<0, 259>> bytes{};
@@ -26,7 +26,7 @@ bool send(const ModbusRequest &request, ModbusTcpClient &client)
     return client.tcp.Send(request.pduLength + 7, bytes);
 }
 
-void release(ModbusTcpClient &client, mulin::LINT now)
+void release(ModbusTcpClientLib &client, mulin::LINT now)
 {
     ++client.serving;
     client.seenAt = now;
@@ -57,7 +57,7 @@ bool isRangeValid(mulin::UINT start, mulin::UINT quantity, mulin::UINT limit, st
     return (quantity > 0u) && (quantity <= limit) && (static_cast<mulin::UDINT>(start) + quantity <= 65536u) && (quantity <= dataSize);
 }
 
-bool isWriteAccepted(const ModbusRequest &request, const ModbusTcpClient &client)
+bool isWriteAccepted(const ModbusRequest &request, const ModbusTcpClientLib &client)
 {
     return (client.responseLength == 5) && (std::memcmp(&client.response[0], &request.pdu[0], 5) == 0);
 }
@@ -74,7 +74,7 @@ bool begin(ModbusRequest &request, bool trigger)
     return isRising && (request.step == Idle);
 }
 
-void enqueue(ModbusRequest &request, ModbusTcpClient &client, mulin::USINT unitId)
+void enqueue(ModbusRequest &request, ModbusTcpClientLib &client, mulin::USINT unitId)
 {
     if (!client.isConnected) {
         finish(request, ModbusError::NotConnected);
@@ -97,7 +97,7 @@ void finish(ModbusRequest &request, ModbusError error)
     request.error = error;
 }
 
-bool exchange(ModbusRequest &request, ModbusTcpClient &client)
+bool exchange(ModbusRequest &request, ModbusTcpClientLib &client)
 {
     if (request.step != Running) {
         return false;

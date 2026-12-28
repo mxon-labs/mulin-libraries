@@ -5,9 +5,9 @@
     <Files>
         <Pou>
             <Fbs>
-                <Fb name="ModbusTcpClient">
-                    <File>ModbusTcpClient.xml</File>
-                    <File>ModbusTcpClient_main.cpp</File>
+                <Fb name="ModbusTcpClientLib">
+                    <File>ModbusTcpClientLib.xml</File>
+                    <File>ModbusTcpClientLib_main.cpp</File>
                     <File>ModbusExchange.h</File>
                     <File>ModbusExchange.cpp</File>
                 </Fb>

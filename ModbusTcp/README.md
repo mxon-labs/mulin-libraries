@@ -8,7 +8,7 @@ It is a client only. To poll fixed addresses periodically, you can use a Modbus 
 
 | Item | Purpose | Function codes |
 |---|---|---|
-| `MXOn.ModbusTcpClient` | Keeps the connection and sends the requests | |
+| `MXOn.ModbusTcpClientLib` | Keeps the connection and sends the requests | |
 | `MXOn.ModbusReadBits` | Reads coils or discrete inputs | 1, 2 |
 | `MXOn.ModbusReadRegisters` | Reads holding or input registers | 3, 4 |
 | `MXOn.ModbusWriteBits` | Writes coils | 5, 15 |
@@ -18,9 +18,9 @@ Pins are described in the help of MuLiN Creator.
 
 ## Example
 
-Read 10 holding registers from address 0, again and again. Declare `client` (`MXOn.ModbusTcpClient`), `reader` (`MXOn.ModbusReadRegisters`), `isRequested` (BOOL) and `values` (ARRAY[0..9] OF WORD), and call both FBs every scan.
+Read 10 holding registers from address 0, again and again. Declare `client` (`MXOn.ModbusTcpClientLib`), `reader` (`MXOn.ModbusReadRegisters`), `isRequested` (BOOL) and `values` (ARRAY[0..9] OF WORD), and call both FBs every scan.
 
-In ladder, place a `ModbusTcpClient` box for `client` with `Enable` and `Host` set. In a later network, place a `ModbusReadRegisters` box for `reader` with `client` on `Client`, `values` on `Data` and 10 on `Quantity`. Turn `Trigger` TRUE for each request.
+In ladder, place a `ModbusTcpClientLib` box for `client` with `Enable` and `Host` set. In a later network, place a `ModbusReadRegisters` box for `reader` with `client` on `Client`, `values` on `Data` and 10 on `Quantity`. Turn `Trigger` TRUE for each request.
 
 In C++, in the PRG `Main`:
 
