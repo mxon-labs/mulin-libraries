@@ -8,16 +8,16 @@ It handles bytes and strings only. Use the `TO_BYTES` and `FROM_BYTES` instructi
 
 | Item | Purpose |
 |---|---|
-| `MXOn.TcpClient` | FB for one connection, with the methods `Send` and `Receive` |
+| `MXOn.TcpClientLib` | FB for one connection, with the methods `Send` and `Receive` |
 | `MXOn.TcpFrameMode` | How received data is split into messages |
 
 Pins and methods are described in the help of MuLiN Creator.
 
 ## Example
 
-Receive lines that end with CR LF, for example from a barcode reader. Declare `client` (`MXOn.TcpClient`) and `barcode` (STRING), and call the FB once every scan.
+Receive lines that end with CR LF, for example from a barcode reader. Declare `client` (`MXOn.TcpClientLib`) and `barcode` (STRING), and call the FB once every scan.
 
-In ladder, place a `TcpClient` box for `client`. Set `Enable` to TRUE, `Host` and `Port` to the address of the reader, and `FrameMode` to `TcpFrameMode#ToTerminator`. Copy `RxText` when `NewData` is TRUE.
+In ladder, place a `TcpClientLib` box for `client`. Set `Enable` to TRUE, `Host` and `Port` to the address of the reader, and `FrameMode` to `TcpFrameMode#ToTerminator`. Copy `RxText` when `NewData` is TRUE.
 
 In C++, in the PRG `Main`:
 

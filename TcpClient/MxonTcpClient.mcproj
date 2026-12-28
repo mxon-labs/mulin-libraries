@@ -5,11 +5,11 @@
     <Files>
         <Pou>
             <Fbs>
-                <Fb name="TcpClient">
-                    <File>TcpClient.xml</File>
-                    <File>TcpClient_main.cpp</File>
-                    <File>TcpClient_Send.cpp</File>
-                    <File>TcpClient_Receive.cpp</File>
+                <Fb name="TcpClientLib">
+                    <File>TcpClientLib.xml</File>
+                    <File>TcpClientLib_main.cpp</File>
+                    <File>TcpClientLib_Send.cpp</File>
+                    <File>TcpClientLib_Receive.cpp</File>
                 </Fb>
             </Fbs>
         </Pou>

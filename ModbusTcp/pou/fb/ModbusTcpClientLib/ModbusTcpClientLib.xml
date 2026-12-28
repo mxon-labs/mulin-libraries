@@ -34,8 +34,8 @@
                 <Variable name="ErrorID" section="VarOutput" data_type="TcpError">
                     <AllowDataTypes>MXOn.TcpError</AllowDataTypes>
                 </Variable>
-                <Variable name="tcp" section="Var" data_type="TcpClient">
-                    <AllowDataTypes>MXOn.TcpClient</AllowDataTypes>
+                <Variable name="tcp" section="Var" data_type="TcpClientLib">
+                    <AllowDataTypes>MXOn.TcpClientLib</AllowDataTypes>
                 </Variable>
                 <Variable name="serving" section="Var" data_type="UDINT" comment="Ticket being served now">
                     <AllowDataTypes>UDINT</AllowDataTypes>
