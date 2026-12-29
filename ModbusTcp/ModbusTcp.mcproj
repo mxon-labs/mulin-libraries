@@ -44,7 +44,7 @@
     <LibraryReferences>
         <Reference name="TcpClient" version="1.0.0"/>
     </LibraryReferences>
-    <Library name="ModbusTcp" version="1.0.0" author="MXOn Corporation" description="Modbus TCP client that sends requests one at a time over a single connection">
+    <Library name="ModbusTcp" namespace="MXOn" version="1.0.0" author="MXOn Corporation" description="Modbus TCP client that sends requests one at a time over a single connection">
         <Target platform="windows-pc" layout="Aligned"/>
         <Target platform="windows-pc" layout="Unaligned"/>
         <Target platform="linux-pc" layout="Aligned"/>
