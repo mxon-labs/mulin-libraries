@@ -23,7 +23,7 @@
     <LibraryReferences>
         <Reference name="TcpSocket" version="1.0.0"/>
     </LibraryReferences>
-    <Library name="TcpClient" namespace="MXOn" version="1.0.0" author="MXOn Corporation" description="TCP client that keeps the connection, reconnects and splits received data into messages">
+    <Library name="TcpClient" namespace="Mxon" version="1.0.0" author="MXOn Corporation" description="TCP client that keeps the connection, reconnects and splits received data into messages">
         <Target platform="windows-pc" layout="Aligned"/>
         <Target platform="windows-pc" layout="Unaligned"/>
         <Target platform="linux-pc" layout="Aligned"/>

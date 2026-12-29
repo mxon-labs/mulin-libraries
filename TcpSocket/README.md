@@ -8,14 +8,14 @@ It does not reconnect, and it does not split received data into messages. Use [T
 
 | Item | Purpose |
 |---|---|
-| `MXOn.TcpSocket` | FB for one connection, with the methods `Connect`, `Close`, `Send`, `Receive`, `SendText` and `ReceiveText` |
-| `MXOn.TcpError` | Why a connection failed |
+| `Mxon.TcpSocket` | FB for one connection, with the methods `Connect`, `Close`, `Send`, `Receive`, `SendText` and `ReceiveText` |
+| `Mxon.TcpError` | Why a connection failed |
 
 Pins and methods are described in the help of MuLiN Creator.
 
 ## Example
 
-Declare `socket` (`MXOn.TcpSocket`), `isSent` (BOOL) and `reply` (STRING), and call the FB once every scan.
+Declare `socket` (`Mxon.TcpSocket`), `isSent` (BOOL) and `reply` (STRING), and call the FB once every scan.
 
 In ladder, place a `TcpSocket` box for `socket`. Call the `Connect` method once, call `SendText` when `Connected` turns TRUE, and call `ReceiveText` every scan after that.
 

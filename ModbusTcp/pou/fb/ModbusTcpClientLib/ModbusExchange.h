@@ -6,7 +6,7 @@
 #include "Dut/Struct/ModbusRequest/ModbusRequest.h"
 #include "ModbusTcpClientLib.h"
 
-namespace MXOn {
+namespace Mxon {
 namespace detail {
 
 const mulin::LINT k_absentTime = 1000; // drop a request whose FB has not been called for this long (ms)
@@ -25,6 +25,6 @@ mulin::UINT getWord(const mulin::BYTE *bytes);
 bool isWriteAccepted(const ModbusRequest &request, const ModbusTcpClientLib &client); // a write response echoes the first 5 bytes of the request
 
 } // namespace detail
-} // namespace MXOn
+} // namespace Mxon
 
 #endif // MXON_MODBUSEXCHANGE_H

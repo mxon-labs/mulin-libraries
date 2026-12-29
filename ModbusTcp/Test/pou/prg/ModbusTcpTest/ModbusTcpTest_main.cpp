@@ -11,7 +11,7 @@
 namespace {
 
 namespace Var = ModbusTcpTest_var;
-using MXOn::ModbusError;
+using Mxon::ModbusError;
 
 const mulin::LINT k_limit = 20000; // time limit for the whole test (ms)
 const int k_caseCount = 12;
@@ -28,12 +28,12 @@ mulin::LINT getTime()
 
 void runClient(int i, const mulin::STRING<256> &host, mulin::UINT port, mulin::TIME responseTimeout, mulin::UINT retries)
 {
-    MXOn::ModbusTcpClientLib &c = Var::clients[i];
+    Mxon::ModbusTcpClientLib &c = Var::clients[i];
     c(true, host, port, 5000, 300, responseTimeout, retries, c.Connected, c.Error, c.ErrorID);
 }
 
-void read(MXOn::ModbusReadRegisters &fb, MXOn::ModbusTcpClientLib &client, bool trigger, mulin::UINT start, mulin::UINT quantity, mulin::bounded_span<mulin::WORD, 1> data,
-          MXOn::ModbusRegisterArea area = MXOn::ModbusRegisterArea::HoldingRegisters)
+void read(Mxon::ModbusReadRegisters &fb, Mxon::ModbusTcpClientLib &client, bool trigger, mulin::UINT start, mulin::UINT quantity, mulin::bounded_span<mulin::WORD, 1> data,
+          Mxon::ModbusRegisterArea area = Mxon::ModbusRegisterArea::HoldingRegisters)
 {
     fb(trigger, 255, area, start, quantity, client, data, fb.Done, fb.Busy, fb.Error, fb.ErrorID, fb.ExceptionCode);
 }
@@ -53,7 +53,7 @@ bool isFinished(int i, bool done, bool error)
 
 bool readOnce(int i, mulin::UINT start, mulin::UINT quantity, Words &data)
 {
-    MXOn::ModbusReadRegisters &fb = Var::readRegisters[i];
+    Mxon::ModbusReadRegisters &fb = Var::readRegisters[i];
     read(fb, Var::clients[i], Var::isFired[i], start, quantity, data);
     const bool isEnd = isFinished(i, fb.Done, fb.Error);
     if (isEnd) {
@@ -112,7 +112,7 @@ void runServer(int i, const mulin::STRING<256> &host, mulin::UINT port)
         return;
     }
     const Request &request = k_requests[Var::steps[i]];
-    MXOn::ModbusTcpClientLib &client = Var::clients[i];
+    Mxon::ModbusTcpClientLib &client = Var::clients[i];
     const bool trigger = Var::isFired[i];
     bool done = false;
     bool error = false;
@@ -125,14 +125,14 @@ void runServer(int i, const mulin::STRING<256> &host, mulin::UINT port)
             for (int k = 0; k < request.quantity; ++k) {
                 words[k] = (request.value < 0) ? getWord(k, i) : static_cast<mulin::WORD>(request.value);
             }
-            MXOn::ModbusWriteRegisters &fb = Var::writeRegisters[i];
+            Mxon::ModbusWriteRegisters &fb = Var::writeRegisters[i];
             fb(trigger, 255, request.start, request.quantity, request.area != 0, client, words, fb.Done, fb.Busy, fb.Error, fb.ErrorID, fb.ExceptionCode);
             done = fb.Done;
             error = fb.Error;
             errorId = fb.ErrorID;
         } else {
-            MXOn::ModbusReadRegisters &fb = Var::readRegisters[i];
-            read(fb, client, trigger, request.start, request.quantity, words, static_cast<MXOn::ModbusRegisterArea>(request.area));
+            Mxon::ModbusReadRegisters &fb = Var::readRegisters[i];
+            read(fb, client, trigger, request.start, request.quantity, words, static_cast<Mxon::ModbusRegisterArea>(request.area));
             for (int k = 0; k < request.quantity; ++k) {
                 isSame = isSame && (words[k] == ((request.value < 0) ? getWord(k, i) : static_cast<mulin::WORD>(request.value)));
             }
@@ -147,14 +147,14 @@ void runServer(int i, const mulin::STRING<256> &host, mulin::UINT port)
             for (int k = 0; k < request.quantity; ++k) {
                 bits[k] = (request.value < 0) ? getBit(k, i) : (request.value != 0);
             }
-            MXOn::ModbusWriteBits &fb = Var::writeBits[i];
+            Mxon::ModbusWriteBits &fb = Var::writeBits[i];
             fb(trigger, 255, request.start, request.quantity, request.area != 0, client, bits, fb.Done, fb.Busy, fb.Error, fb.ErrorID, fb.ExceptionCode);
             done = fb.Done;
             error = fb.Error;
             errorId = fb.ErrorID;
         } else {
-            MXOn::ModbusReadBits &fb = Var::readBits[i];
-            fb(trigger, 255, static_cast<MXOn::ModbusBitArea>(request.area), request.start, request.quantity, client, bits, fb.Done, fb.Busy, fb.Error, fb.ErrorID, fb.ExceptionCode);
+            Mxon::ModbusReadBits &fb = Var::readBits[i];
+            fb(trigger, 255, static_cast<Mxon::ModbusBitArea>(request.area), request.start, request.quantity, client, bits, fb.Done, fb.Busy, fb.Error, fb.ErrorID, fb.ExceptionCode);
             for (int k = 0; k < request.quantity; ++k) {
                 isSame = isSame && (bits[k] == ((request.value < 0) ? getBit(k, i) : (request.value != 0)));
             }
@@ -204,7 +204,7 @@ mulin_execute_result ModbusTcpTest()
 
     // 4: an exception response is not retried and leaves Data unchanged. Error clears when Trigger turns FALSE
     if (Var::Results[4] == 0) {
-        MXOn::ModbusReadRegisters &fb = Var::readRegisters[4];
+        Mxon::ModbusReadRegisters &fb = Var::readRegisters[4];
         if (Var::steps[4] < 3) { // watch two more scans with Trigger on
             const bool isEnd = readOnce(4, 1003, 1, words);
             if (isEnd || (Var::steps[4] > 0)) {
@@ -226,7 +226,7 @@ mulin_execute_result ModbusTcpTest()
             Var::marks[5] = now;
         }
         if (readOnce(5, (Var::steps[5] == 0) ? 1000 : 2000, 1, words)) {
-            MXOn::ModbusReadRegisters &fb = Var::readRegisters[5];
+            Mxon::ModbusReadRegisters &fb = Var::readRegisters[5];
             if (Var::steps[5] == 0) {
                 Var::marks[5] = now - Var::marks[5];
                 check(5, (fb.ErrorID == ModbusError::TimedOut) && (Var::marks[5] >= 600) && (Var::marks[5] < 900));
@@ -289,7 +289,7 @@ mulin_execute_result ModbusTcpTest()
     // 11: requests made in the same scan go out in call order. One that is no longer called is dropped after 1 second and the next one goes
     if (Var::Results[11] == 0) {
         words[0] = k_untouched;
-        MXOn::ModbusTcpClientLib &client = Var::clients[11];
+        Mxon::ModbusTcpClientLib &client = Var::clients[11];
         if (Var::steps[11] == 0) {
             Var::isFired[11] = Var::isFired[11] || client.Connected;
             bool isAll = true;
@@ -332,8 +332,8 @@ mulin_execute_result ModbusTcpTest()
 
     // 12: an out-of-range request is not sent and gives InvalidRequest. Done is TRUE for one scan even with a short Trigger
     if (Var::Results[12] == 0) {
-        MXOn::ModbusReadRegisters &fb = Var::readRegisters[12];
-        MXOn::ModbusTcpClientLib &client = Var::clients[12];
+        Mxon::ModbusReadRegisters &fb = Var::readRegisters[12];
+        Mxon::ModbusTcpClientLib &client = Var::clients[12];
         static const mulin::UINT starts[] = { 0, 0, 65535, 0 };
         static const mulin::UINT quantities[] = { 0, 126, 2, 3 };
         mulin::ARRAY<mulin::WORD, mulin::range<1, 2>> small{};

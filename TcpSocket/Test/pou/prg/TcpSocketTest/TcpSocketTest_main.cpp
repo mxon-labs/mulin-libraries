@@ -18,7 +18,7 @@ mulin::LINT getTime()
 const int k_caseCount = 9;
 const int k_largeSize = 1000000; // must match the test peer
 
-void run(MXOn::TcpSocket &s)
+void run(Mxon::TcpSocket &s)
 {
     s(s.Connecting, s.Connected, s.Sending, s.Error, s.ErrorID);
 }
@@ -38,7 +38,7 @@ mulin_execute_result TcpSocketTest()
 
     // 1: every byte value, including 0x00, comes back unchanged
     {
-        MXOn::TcpSocket &s = TcpSocketTest_var::sockets[1];
+        Mxon::TcpSocket &s = TcpSocketTest_var::sockets[1];
         mulin::INT &step = TcpSocketTest_var::steps[1];
         if (step == 0) {
             step = s.Connect(TcpSocketTest_var::Host, TcpSocketTest_var::BasePort) ? 1 : 90;
@@ -63,7 +63,7 @@ mulin_execute_result TcpSocketTest()
 
     // 2: strings; 0x00 in the received text is skipped
     {
-        MXOn::TcpSocket &s = TcpSocketTest_var::sockets[2];
+        Mxon::TcpSocket &s = TcpSocketTest_var::sockets[2];
         mulin::INT &step = TcpSocketTest_var::steps[2];
         mulin::STRING<256> text;
         if (step == 0) {
@@ -92,12 +92,12 @@ mulin_execute_result TcpSocketTest()
 
     // 3: an invalid address and a second Connect are rejected at once
     if (TcpSocketTest_var::steps[3] == 0) {
-        MXOn::TcpSocket &s = TcpSocketTest_var::sockets[3];
+        Mxon::TcpSocket &s = TcpSocketTest_var::sockets[3];
         bool isGood = true;
         for (const char *host : { "", "abc", "1.2.3", "1.2.3.4.5", "256.0.0.1", "0.0.0.0" }) {
-            isGood = isGood && !s.Connect(host, 80) && s.Error && (s.ErrorID == MXOn::TcpError::InvalidAddress);
+            isGood = isGood && !s.Connect(host, 80) && s.Error && (s.ErrorID == Mxon::TcpError::InvalidAddress);
         }
-        isGood = isGood && !s.Connect(TcpSocketTest_var::Host, 0) && (s.ErrorID == MXOn::TcpError::InvalidAddress);
+        isGood = isGood && !s.Connect(TcpSocketTest_var::Host, 0) && (s.ErrorID == Mxon::TcpError::InvalidAddress);
         isGood = isGood && !s.Send(1, bytes) && !s.SendText("x") && (s.Receive(bytes) == 0);
         isGood = isGood && s.Connect(TcpSocketTest_var::Host, TcpSocketTest_var::BasePort) && !s.Error && !s.Connect(TcpSocketTest_var::Host, TcpSocketTest_var::BasePort);
         s.Close();
@@ -109,17 +109,17 @@ mulin_execute_result TcpSocketTest()
 
     // 4: a port nobody listens on. Connects to the device itself, because a firewall on another PC can hide the refusal
     {
-        MXOn::TcpSocket &s = TcpSocketTest_var::sockets[4];
+        Mxon::TcpSocket &s = TcpSocketTest_var::sockets[4];
         if (TcpSocketTest_var::steps[4] == 0) {
             TcpSocketTest_var::steps[4] = s.Connect("127.0.0.1", static_cast<mulin::UINT>(TcpSocketTest_var::BasePort + 9u)) ? 1 : 90;
         } else if (s.Error && (TcpSocketTest_var::Results[4] == 0)) {
-            TcpSocketTest_var::Results[4] = ((s.ErrorID == MXOn::TcpError::Refused) && !s.Connecting) ? 1 : -91;
+            TcpSocketTest_var::Results[4] = ((s.ErrorID == Mxon::TcpError::Refused) && !s.Connecting) ? 1 : -91;
         }
     }
 
     // 5: everything reaches a slow peer, including the rest of a partial send
     {
-        MXOn::TcpSocket &s = TcpSocketTest_var::sockets[5];
+        Mxon::TcpSocket &s = TcpSocketTest_var::sockets[5];
         mulin::INT &step = TcpSocketTest_var::steps[5];
         if (step == 0) {
             step = s.Connect(TcpSocketTest_var::Host, static_cast<mulin::UINT>(TcpSocketTest_var::BasePort + 3u)) ? 1 : 90;
@@ -152,7 +152,7 @@ mulin_execute_result TcpSocketTest()
 
     // 6: receive what arrived before the disconnection, then report it and reject Send
     {
-        MXOn::TcpSocket &s = TcpSocketTest_var::sockets[6];
+        Mxon::TcpSocket &s = TcpSocketTest_var::sockets[6];
         mulin::INT &step = TcpSocketTest_var::steps[6];
         if (step == 0) {
             TcpSocketTest_var::marks[6] = now;
@@ -160,13 +160,13 @@ mulin_execute_result TcpSocketTest()
         } else if ((step == 1) && (now - TcpSocketTest_var::marks[6] > 500)) {
             step = ((s.Receive(bytes) == 3) && (bytes[0] == 'B') && (bytes[2] == 'E')) ? 2 : 91;
         } else if ((step == 2) && s.Error) {
-            TcpSocketTest_var::Results[6] = ((s.ErrorID == MXOn::TcpError::ConnectionLost) && !s.Connected && !s.Send(1, bytes)) ? 1 : -92;
+            TcpSocketTest_var::Results[6] = ((s.ErrorID == Mxon::TcpError::ConnectionLost) && !s.Connected && !s.Send(1, bytes)) ? 1 : -92;
         }
     }
 
     // 7: Close cancels a connection attempt that gets no response
     {
-        MXOn::TcpSocket &s = TcpSocketTest_var::sockets[7];
+        Mxon::TcpSocket &s = TcpSocketTest_var::sockets[7];
         mulin::INT &step = TcpSocketTest_var::steps[7];
         if (step == 0) {
             TcpSocketTest_var::marks[7] = now;
@@ -183,7 +183,7 @@ mulin_execute_result TcpSocketTest()
     {
         int finished = 0;
         for (int i = 11; i <= 30; ++i) {
-            MXOn::TcpSocket &s = TcpSocketTest_var::sockets[i];
+            Mxon::TcpSocket &s = TcpSocketTest_var::sockets[i];
             if (TcpSocketTest_var::steps[8] == 0) {
                 s.Connect(TcpSocketTest_var::Host, TcpSocketTest_var::BasePort);
             } else if ((TcpSocketTest_var::steps[8] == 1) && s.Connected) {
@@ -205,7 +205,7 @@ mulin_execute_result TcpSocketTest()
 
     // 9: a length beyond the array is rejected
     {
-        MXOn::TcpSocket &s = TcpSocketTest_var::sockets[9];
+        Mxon::TcpSocket &s = TcpSocketTest_var::sockets[9];
         if (TcpSocketTest_var::steps[9] == 0) {
             TcpSocketTest_var::steps[9] = s.Connect(TcpSocketTest_var::Host, TcpSocketTest_var::BasePort) ? 1 : 90;
         } else if (s.Connected && (TcpSocketTest_var::Results[9] == 0)) {

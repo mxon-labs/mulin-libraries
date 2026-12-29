@@ -2,7 +2,7 @@
 <!DOCTYPE MulinCreatorProject>
 <MulinCreatorProject>
     <Duts>
-        <Dut id="32770" data_type_kind="Enumeration" name="ModbusError" namespace="MXOn" description="Why a request failed" public="true" members_data_type="64" members_data_name="INT">
+        <Dut id="32770" data_type_kind="Enumeration" name="ModbusError" namespace="Mxon" description="Why a request failed" public="true" members_data_type="64" members_data_name="INT">
             <Members>
                 <Member name="NoError" value="0"/>
                 <Member name="TimedOut" value="1" comment="No response, even after resending"/>

@@ -4,7 +4,7 @@
 
 #include "TcpConnection.h"
 
-namespace MXOn {
+namespace Mxon {
 mulin::BOOL TcpSocket::Connect(mulin::string_view Host, mulin::UINT Port)
 {
     if (detail::TcpConnection::find(this->slot, this->ticket) != nullptr) {
@@ -20,4 +20,4 @@ mulin::BOOL TcpSocket::Connect(mulin::string_view Host, mulin::UINT Port)
     this->Sending = false;
     return connection != nullptr;
 }
-} // namespace MXOn
+} // namespace Mxon

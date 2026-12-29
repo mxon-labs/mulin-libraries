@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <cstring>
 
-namespace MXOn {
+namespace Mxon {
 namespace detail {
 namespace {
 
@@ -156,4 +156,4 @@ void report(const ModbusRequest &request, mulin::BOOL_REF done, mulin::BOOL_REF 
 }
 
 } // namespace detail
-} // namespace MXOn
+} // namespace Mxon
