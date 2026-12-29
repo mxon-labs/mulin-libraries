@@ -1,4 +1,4 @@
-#include "TcpClient.h"
+#include "TcpClientLib.h"
 
 #include <algorithm>
 #include <chrono>
@@ -54,7 +54,7 @@ bool findFrame(const mulin::BYTE *bytes, mulin::DINT count, TcpFrameMode mode, c
 
 } // namespace
 
-void TcpClient::execute(mulin::BOOL Enable, const mulin::STRING<256> &Host, mulin::UINT Port, mulin::TIME ConnectTimeout, mulin::TIME ReconnectTime, mulin::BOOL TxTrigger, const mulin::STRING<256> &TxText, ::MXOn::TcpFrameMode FrameMode, const mulin::STRING<256> &Terminator, mulin::UINT FrameLength, mulin::BOOL_REF Connected, mulin::BOOL_REF Sending, mulin::BOOL_REF TxDone, mulin::BOOL_REF Error, ::MXOn::TcpError &ErrorID, mulin::BOOL_REF NewData, mulin::STRING<256> &RxText, mulin::DINT &RxLength)
+void TcpClientLib::execute(mulin::BOOL Enable, const mulin::STRING<256> &Host, mulin::UINT Port, mulin::TIME ConnectTimeout, mulin::TIME ReconnectTime, mulin::BOOL TxTrigger, const mulin::STRING<256> &TxText, ::MXOn::TcpFrameMode FrameMode, const mulin::STRING<256> &Terminator, mulin::UINT FrameLength, mulin::BOOL_REF Connected, mulin::BOOL_REF Sending, mulin::BOOL_REF TxDone, mulin::BOOL_REF Error, ::MXOn::TcpError &ErrorID, mulin::BOOL_REF NewData, mulin::STRING<256> &RxText, mulin::DINT &RxLength)
 {
     const mulin::LINT now = getTime();
     mulin::BYTE *bytes = &this->pending[0];

@@ -52,11 +52,11 @@
                 <Variable name="startedAt" section="Var" data_type="LINT">
                     <AllowDataTypes>LINT</AllowDataTypes>
                 </Variable>
-                <Variable name="clients" section="Var" data_type="ModbusTcpClient">
+                <Variable name="clients" section="Var" data_type="ModbusTcpClientLib">
                     <Array dimension="1">
                         <Dimension begin="1" end="12"/>
                     </Array>
-                    <AllowDataTypes>MXOn.ModbusTcpClient</AllowDataTypes>
+                    <AllowDataTypes>MXOn.ModbusTcpClientLib</AllowDataTypes>
                 </Variable>
                 <Variable name="readBits" section="Var" data_type="ModbusReadBits">
                     <Array dimension="1">

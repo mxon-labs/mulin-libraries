@@ -1,6 +1,6 @@
 #include "Mulin/c/library.h"
 #include "Pou/Prg/TcpClientTest/TcpClientTest_var.h"
-#include "Pou/Fb/TcpClient/TcpClient.h"
+#include "Pou/Fb/TcpClientLib/TcpClientLib.h"
 
 #include <chrono>
 #include <cstring>
@@ -30,7 +30,7 @@ struct Setting
     mulin::UINT length = 1;
 };
 
-void run(MXOn::TcpClient &c, const mulin::STRING<256> &host, const Setting &s)
+void run(MXOn::TcpClientLib &c, const mulin::STRING<256> &host, const Setting &s)
 {
     c(s.enable, host, s.port, s.connectTimeout, s.reconnectTime, s.trigger, s.text, s.mode, s.terminator, s.length,
       c.Connected, c.Sending, c.TxDone, c.Error, c.ErrorID, c.NewData, c.RxText, c.RxLength);
@@ -48,7 +48,7 @@ mulin_execute_result TcpClientTest()
 
     // 1: deliver split or joined messages one by one, and reconnect when the other side disconnects
     {
-        MXOn::TcpClient &c = TcpClientTest_var::clients[1];
+        MXOn::TcpClientLib &c = TcpClientTest_var::clients[1];
         Setting s;
         s.port = static_cast<mulin::UINT>(TcpClientTest_var::BasePort + 1u);
         s.mode = MXOn::TcpFrameMode::ToTerminator;
@@ -67,7 +67,7 @@ mulin_execute_result TcpClientTest()
 
     // 2: fixed length with 0x00 inside
     {
-        MXOn::TcpClient &c = TcpClientTest_var::clients[2];
+        MXOn::TcpClientLib &c = TcpClientTest_var::clients[2];
         Setting s;
         s.port = static_cast<mulin::UINT>(TcpClientTest_var::BasePort + 2u);
         s.mode = MXOn::TcpFrameMode::FixedLength;
@@ -90,7 +90,7 @@ mulin_execute_result TcpClientTest()
 
     // 3: an address that does not respond. A device without a route reports Unreachable at once
     {
-        MXOn::TcpClient &c = TcpClientTest_var::clients[3];
+        MXOn::TcpClientLib &c = TcpClientTest_var::clients[3];
         Setting s;
         s.port = 80;
         s.connectTimeout = 500;
@@ -105,7 +105,7 @@ mulin_execute_result TcpClientTest()
 
     // 4: the string pin sends once per rising edge, with one TxDone each. Edges before the connection are not sent
     {
-        MXOn::TcpClient &c = TcpClientTest_var::clients[4];
+        MXOn::TcpClientLib &c = TcpClientTest_var::clients[4];
         mulin::INT &step = TcpClientTest_var::steps[4];
         Setting s;
         s.port = TcpClientTest_var::BasePort;
@@ -131,7 +131,7 @@ mulin_execute_result TcpClientTest()
 
     // 5: Error does not flicker while retrying. Connects to the device itself, because a firewall on another PC can hide the refusal
     {
-        MXOn::TcpClient &c = TcpClientTest_var::clients[5];
+        MXOn::TcpClientLib &c = TcpClientTest_var::clients[5];
         Setting s;
         s.port = static_cast<mulin::UINT>(TcpClientTest_var::BasePort + 9u);
         run(c, "127.0.0.1", s);
@@ -149,7 +149,7 @@ mulin_execute_result TcpClientTest()
 
     // 6: report invalid split settings, and clear the error once they are corrected
     {
-        MXOn::TcpClient &c = TcpClientTest_var::clients[6];
+        MXOn::TcpClientLib &c = TcpClientTest_var::clients[6];
         mulin::INT &step = TcpClientTest_var::steps[6];
         Setting s;
         s.port = TcpClientTest_var::BasePort;
@@ -169,7 +169,7 @@ mulin_execute_result TcpClientTest()
 
     // 7: send 40,000 bytes and get the same bytes back
     {
-        MXOn::TcpClient &c = TcpClientTest_var::clients[7];
+        MXOn::TcpClientLib &c = TcpClientTest_var::clients[7];
         Setting s;
         s.port = TcpClientTest_var::BasePort;
         run(c, TcpClientTest_var::Host, s);
@@ -193,7 +193,7 @@ mulin_execute_result TcpClientTest()
 
     // 8: changing Port connects at once without waiting for ReconnectTime
     {
-        MXOn::TcpClient &c = TcpClientTest_var::clients[8];
+        MXOn::TcpClientLib &c = TcpClientTest_var::clients[8];
         mulin::INT &step = TcpClientTest_var::steps[8];
         Setting s;
         s.reconnectTime = 60000;
@@ -208,7 +208,7 @@ mulin_execute_result TcpClientTest()
 
     // 9: turning Enable off closes and clears, and turning it on connects at once
     {
-        MXOn::TcpClient &c = TcpClientTest_var::clients[9];
+        MXOn::TcpClientLib &c = TcpClientTest_var::clients[9];
         mulin::INT &step = TcpClientTest_var::steps[9];
         Setting s;
         s.reconnectTime = 60000;
@@ -226,7 +226,7 @@ mulin_execute_result TcpClientTest()
 
     // 10: a message longer than the buffer is delivered in parts without stalling
     {
-        MXOn::TcpClient &c = TcpClientTest_var::clients[10];
+        MXOn::TcpClientLib &c = TcpClientTest_var::clients[10];
         Setting s;
         s.port = TcpClientTest_var::BasePort;
         s.mode = MXOn::TcpFrameMode::ToTerminator;

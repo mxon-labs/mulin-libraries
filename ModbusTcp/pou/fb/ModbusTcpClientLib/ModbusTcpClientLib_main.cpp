@@ -1,11 +1,11 @@
-#include "ModbusTcpClient.h"
+#include "ModbusTcpClientLib.h"
 
 #include <cstring>
 
 #include "ModbusExchange.h"
 
 namespace MXOn {
-void ModbusTcpClient::execute(mulin::BOOL Enable, const mulin::STRING<256> &Host, mulin::UINT Port, mulin::TIME ConnectTimeout, mulin::TIME ReconnectTime, mulin::TIME ResponseTimeout, mulin::UINT Retries, mulin::BOOL_REF Connected, mulin::BOOL_REF Error, ::MXOn::TcpError &ErrorID)
+void ModbusTcpClientLib::execute(mulin::BOOL Enable, const mulin::STRING<256> &Host, mulin::UINT Port, mulin::TIME ConnectTimeout, mulin::TIME ReconnectTime, mulin::TIME ResponseTimeout, mulin::UINT Retries, mulin::BOOL_REF Connected, mulin::BOOL_REF Error, ::MXOn::TcpError &ErrorID)
 {
     const mulin::LINT now = detail::getTime();
     if ((this->calledAt != 0) && (now - this->calledAt > detail::k_absentTime)) { // running again after a stop; the request FBs were stopped too

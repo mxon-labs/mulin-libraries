@@ -1,8 +1,8 @@
-# MxonTcpSocket
+# TcpSocket
 
 A building block for one TCP connection. Your program decides when to connect and when to close.
 
-It does not reconnect, and it does not split received data into messages. Use [MxonTcpClient](../TcpClient) for that.
+It does not reconnect, and it does not split received data into messages. Use [TcpClient](../TcpClient) for that.
 
 ## Contents
 
