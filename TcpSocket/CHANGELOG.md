@@ -4,5 +4,5 @@
 
 First release.
 
-- `MXOn.TcpSocket`: opens, sends on, receives from and closes one TCP connection. Sends and receives byte arrays and strings.
-- `MXOn.TcpError`: why a connection failed.
+- `Mxon.TcpSocket`: opens, sends on, receives from and closes one TCP connection. Sends and receives byte arrays and strings.
+- `Mxon.TcpError`: why a connection failed.

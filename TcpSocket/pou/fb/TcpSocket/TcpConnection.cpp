@@ -26,7 +26,7 @@
 
 #include "TcpConnection.h"
 
-namespace MXOn {
+namespace Mxon {
 namespace detail {
 
 namespace {
@@ -382,4 +382,4 @@ std::size_t TcpConnection::receive(void *data, std::size_t capacity)
 }
 
 } // namespace detail
-} // namespace MXOn
+} // namespace Mxon

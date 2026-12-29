@@ -26,7 +26,7 @@
         </Dut>
     </Files>
     <TestApp file="Test/TestApp.xml"/>
-    <Library name="TcpSocket" namespace="MXOn" version="1.0.0" author="MXOn Corporation" description="Building block that opens, sends on, receives from and closes one TCP connection">
+    <Library name="TcpSocket" namespace="Mxon" version="1.0.0" author="MXOn Corporation" description="Building block that opens, sends on, receives from and closes one TCP connection">
         <Target platform="windows-pc" layout="Aligned"/>
         <Target platform="windows-pc" layout="Unaligned"/>
         <Target platform="linux-pc" layout="Aligned"/>

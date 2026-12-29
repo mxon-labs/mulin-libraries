@@ -9,7 +9,7 @@
 
 #include "TcpSocket.h"
 
-namespace MXOn {
+namespace Mxon {
 namespace detail {
 
 class TcpConnection
@@ -52,6 +52,6 @@ private:
 };
 
 } // namespace detail
-} // namespace MXOn
+} // namespace Mxon
 
 #endif // MXON_TCPCONNECTION_H

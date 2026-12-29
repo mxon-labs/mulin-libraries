@@ -2,8 +2,8 @@
 
 #include "Pou/Fb/ModbusTcpClientLib/ModbusExchange.h"
 
-namespace MXOn {
-void ModbusReadBits::execute(mulin::BOOL Trigger, mulin::USINT UnitId, ::MXOn::ModbusBitArea Area, mulin::UINT StartAddress, mulin::UINT Quantity, ::MXOn::ModbusTcpClientLib &Client, mulin::bounded_span<mulin::BOOL, 1> Data, mulin::BOOL_REF Done, mulin::BOOL_REF Busy, mulin::BOOL_REF Error, ::MXOn::ModbusError &ErrorID, mulin::BYTE &ExceptionCode)
+namespace Mxon {
+void ModbusReadBits::execute(mulin::BOOL Trigger, mulin::USINT UnitId, ::Mxon::ModbusBitArea Area, mulin::UINT StartAddress, mulin::UINT Quantity, ::Mxon::ModbusTcpClientLib &Client, mulin::bounded_span<mulin::BOOL, 1> Data, mulin::BOOL_REF Done, mulin::BOOL_REF Busy, mulin::BOOL_REF Error, ::Mxon::ModbusError &ErrorID, mulin::BYTE &ExceptionCode)
 {
     if (detail::begin(this->request, Trigger)) {
         const bool isArea = (Area == ModbusBitArea::Coils) || (Area == ModbusBitArea::DiscreteInputs);
@@ -31,4 +31,4 @@ void ModbusReadBits::execute(mulin::BOOL Trigger, mulin::USINT UnitId, ::MXOn::M
     }
     detail::report(this->request, Done, Busy, Error, ErrorID, ExceptionCode);
 }
-} // namespace MXOn
+} // namespace Mxon

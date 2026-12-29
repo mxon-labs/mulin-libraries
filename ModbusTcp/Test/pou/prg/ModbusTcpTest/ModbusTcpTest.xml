@@ -56,42 +56,42 @@
                     <Array dimension="1">
                         <Dimension begin="1" end="12"/>
                     </Array>
-                    <AllowDataTypes>MXOn.ModbusTcpClientLib</AllowDataTypes>
+                    <AllowDataTypes>Mxon.ModbusTcpClientLib</AllowDataTypes>
                 </Variable>
                 <Variable name="readBits" section="Var" data_type="ModbusReadBits">
                     <Array dimension="1">
                         <Dimension begin="1" end="3"/>
                     </Array>
-                    <AllowDataTypes>MXOn.ModbusReadBits</AllowDataTypes>
+                    <AllowDataTypes>Mxon.ModbusReadBits</AllowDataTypes>
                 </Variable>
                 <Variable name="readRegisters" section="Var" data_type="ModbusReadRegisters">
                     <Array dimension="1">
                         <Dimension begin="1" end="12"/>
                     </Array>
-                    <AllowDataTypes>MXOn.ModbusReadRegisters</AllowDataTypes>
+                    <AllowDataTypes>Mxon.ModbusReadRegisters</AllowDataTypes>
                 </Variable>
                 <Variable name="writeBits" section="Var" data_type="ModbusWriteBits">
                     <Array dimension="1">
                         <Dimension begin="1" end="3"/>
                     </Array>
-                    <AllowDataTypes>MXOn.ModbusWriteBits</AllowDataTypes>
+                    <AllowDataTypes>Mxon.ModbusWriteBits</AllowDataTypes>
                 </Variable>
                 <Variable name="writeRegisters" section="Var" data_type="ModbusWriteRegisters">
                     <Array dimension="1">
                         <Dimension begin="1" end="12"/>
                     </Array>
-                    <AllowDataTypes>MXOn.ModbusWriteRegisters</AllowDataTypes>
+                    <AllowDataTypes>Mxon.ModbusWriteRegisters</AllowDataTypes>
                 </Variable>
                 <Variable name="queued" section="Var" data_type="ModbusReadRegisters">
                     <Array dimension="1">
                         <Dimension begin="1" end="4"/>
                     </Array>
-                    <AllowDataTypes>MXOn.ModbusReadRegisters</AllowDataTypes>
+                    <AllowDataTypes>Mxon.ModbusReadRegisters</AllowDataTypes>
                 </Variable>
             </Variables>
             <Logic/>
             <UsingNamespaces>
-                <Namespace name="MXOn"/>
+                <Namespace name="Mxon"/>
             </UsingNamespaces>
         </Program>
     </Programs>

@@ -2,7 +2,7 @@
 
 #include "TcpConnection.h"
 
-namespace MXOn {
+namespace Mxon {
 mulin::BOOL TcpSocket::Send(mulin::DINT Length, mulin::bounded_span<mulin::BYTE, 1> Data)
 {
     detail::TcpConnection *connection = detail::TcpConnection::find(this->slot, this->ticket);
@@ -13,4 +13,4 @@ mulin::BOOL TcpSocket::Send(mulin::DINT Length, mulin::bounded_span<mulin::BYTE,
     this->Sending = connection->isSending();
     return accepted;
 }
-} // namespace MXOn
+} // namespace Mxon

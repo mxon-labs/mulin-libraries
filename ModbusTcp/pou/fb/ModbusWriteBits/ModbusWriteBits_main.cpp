@@ -2,8 +2,8 @@
 
 #include "Pou/Fb/ModbusTcpClientLib/ModbusExchange.h"
 
-namespace MXOn {
-void ModbusWriteBits::execute(mulin::BOOL Trigger, mulin::USINT UnitId, mulin::UINT StartAddress, mulin::UINT Quantity, mulin::BOOL ForceMultiple, ::MXOn::ModbusTcpClientLib &Client, mulin::bounded_span<mulin::BOOL, 1> Data, mulin::BOOL_REF Done, mulin::BOOL_REF Busy, mulin::BOOL_REF Error, ::MXOn::ModbusError &ErrorID, mulin::BYTE &ExceptionCode)
+namespace Mxon {
+void ModbusWriteBits::execute(mulin::BOOL Trigger, mulin::USINT UnitId, mulin::UINT StartAddress, mulin::UINT Quantity, mulin::BOOL ForceMultiple, ::Mxon::ModbusTcpClientLib &Client, mulin::bounded_span<mulin::BOOL, 1> Data, mulin::BOOL_REF Done, mulin::BOOL_REF Busy, mulin::BOOL_REF Error, ::Mxon::ModbusError &ErrorID, mulin::BYTE &ExceptionCode)
 {
     if (detail::begin(this->request, Trigger)) {
         if (detail::isRangeValid(StartAddress, Quantity, 1968, Data.size())) {
@@ -38,4 +38,4 @@ void ModbusWriteBits::execute(mulin::BOOL Trigger, mulin::USINT UnitId, mulin::U
     }
     detail::report(this->request, Done, Busy, Error, ErrorID, ExceptionCode);
 }
-} // namespace MXOn
+} // namespace Mxon

@@ -4,7 +4,7 @@
 
 #include "TcpConnection.h"
 
-namespace MXOn {
+namespace Mxon {
 mulin::DINT TcpSocket::ReceiveText(mulin::STRING_REF Text)
 {
     Text.clear();
@@ -23,4 +23,4 @@ mulin::DINT TcpSocket::ReceiveText(mulin::STRING_REF Text)
     }
     return length;
 }
-} // namespace MXOn
+} // namespace Mxon

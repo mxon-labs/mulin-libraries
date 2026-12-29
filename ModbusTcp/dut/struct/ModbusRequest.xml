@@ -2,7 +2,7 @@
 <!DOCTYPE MulinCreatorProject>
 <MulinCreatorProject>
     <Duts>
-        <Dut id="32771" data_type_kind="Struct" name="ModbusRequest" namespace="MXOn" description="Progress of one request">
+        <Dut id="32771" data_type_kind="Struct" name="ModbusRequest" namespace="Mxon" description="Progress of one request">
             <Members>
                 <Member name="lastTrigger" data_type="BOOL" comment=""/>
                 <Member name="step" data_type="INT" comment=""/>

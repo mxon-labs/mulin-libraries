@@ -53,12 +53,12 @@
                     <Array dimension="1">
                         <Dimension begin="1" end="30"/>
                     </Array>
-                    <AllowDataTypes>MXOn.TcpSocket</AllowDataTypes>
+                    <AllowDataTypes>Mxon.TcpSocket</AllowDataTypes>
                 </Variable>
             </Variables>
             <Logic/>
             <UsingNamespaces>
-                <Namespace name="MXOn"/>
+                <Namespace name="Mxon"/>
             </UsingNamespaces>
         </Program>
     </Programs>

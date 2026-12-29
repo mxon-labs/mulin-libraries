@@ -2,8 +2,8 @@
 
 #include "TcpConnection.h"
 
-namespace MXOn {
-void TcpSocket::execute(mulin::BOOL_REF Connecting, mulin::BOOL_REF Connected, mulin::BOOL_REF Sending, mulin::BOOL_REF Error, ::MXOn::TcpError &ErrorID)
+namespace Mxon {
+void TcpSocket::execute(mulin::BOOL_REF Connecting, mulin::BOOL_REF Connected, mulin::BOOL_REF Sending, mulin::BOOL_REF Error, ::Mxon::TcpError &ErrorID)
 {
     detail::TcpConnection *connection = detail::TcpConnection::find(this->slot, this->ticket);
     TcpError error = TcpError::NoError;
@@ -26,4 +26,4 @@ void TcpSocket::execute(mulin::BOOL_REF Connecting, mulin::BOOL_REF Connected, m
     Connecting = (connection != nullptr) && !connection->isConnected();
     Sending = (connection != nullptr) && connection->isSending();
 }
-} // namespace MXOn
+} // namespace Mxon

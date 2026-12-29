@@ -2,7 +2,7 @@
 
 #include "TcpConnection.h"
 
-namespace MXOn {
+namespace Mxon {
 void TcpSocket::Close()
 {
     detail::TcpConnection *connection = detail::TcpConnection::find(this->slot, this->ticket);
@@ -14,4 +14,4 @@ void TcpSocket::Close()
     this->Connected = false;
     this->Sending = false;
 }
-} // namespace MXOn
+} // namespace Mxon
