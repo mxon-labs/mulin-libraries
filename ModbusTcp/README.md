@@ -1,4 +1,4 @@
-# MxonModbusTcp
+# ModbusTcp
 
 Reads and writes a Modbus TCP server when your program asks for it. One connection serves any number of requests, one at a time.
 
@@ -35,7 +35,7 @@ isRequested = client.Connected && !reader.Done && !reader.Error;
 
 ## Uses
 
-[MxonTcpClient](../TcpClient), which uses [MxonTcpSocket](../TcpSocket)
+[TcpClient](../TcpClient), which uses [TcpSocket](../TcpSocket)
 
 ## Test application
 

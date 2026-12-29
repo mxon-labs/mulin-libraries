@@ -1,6 +1,6 @@
-# MxonTcpClient
+# TcpClient
 
-Uses `MxonTcpSocket` 1.0.0.
+Uses `TcpSocket` 1.0.0.
 
 ## 1.0.0
 

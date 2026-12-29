@@ -1,6 +1,6 @@
-# MxonModbusTcp
+# ModbusTcp
 
-Uses `MxonTcpClient` 1.0.0.
+Uses `TcpClient` 1.0.0.
 
 ## 1.0.0
 

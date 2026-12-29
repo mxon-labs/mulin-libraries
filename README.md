@@ -6,11 +6,11 @@ Official libraries for [MuLiN](https://www.mxon.co.kr), the PLC platform of MXOn
 
 | Library | Purpose | Latest version | License |
 |---|---|---|---|
-| [MxonTcpSocket](TcpSocket) | Open, send on, receive from and close one TCP connection | Not released yet | [MIT](TcpSocket/LICENSE) |
-| [MxonTcpClient](TcpClient) | Keep a TCP connection, reconnect, and split received data into messages | Not released yet | [MIT](TcpClient/LICENSE) |
-| [MxonModbusTcp](ModbusTcp) | Read and write Modbus TCP servers from your program | Not released yet | [MIT](ModbusTcp/LICENSE) |
+| [TcpSocket](TcpSocket) | Open, send on, receive from and close one TCP connection | Not released yet | [MIT](TcpSocket/LICENSE) |
+| [TcpClient](TcpClient) | Keep a TCP connection, reconnect, and split received data into messages | Not released yet | [MIT](TcpClient/LICENSE) |
+| [ModbusTcp](ModbusTcp) | Read and write Modbus TCP servers from your program | Not released yet | [MIT](ModbusTcp/LICENSE) |
 
-`MxonModbusTcp` uses `MxonTcpClient`, and `MxonTcpClient` uses `MxonTcpSocket`.
+`ModbusTcp` uses `TcpClient`, and `TcpClient` uses `TcpSocket`.
 
 The packages support Windows PC, Linux PC, and the MXOn devices `top` and `mio`.
 
@@ -24,7 +24,7 @@ A package works only with a MuLiN Creator that uses the same library ABI. If Cre
 
 ## Build from source
 
-1. Check out the tag of the version you want, for example `MxonTcpClient-1.0.0`. The `main` branch can need a MuLiN Creator that is not released yet.
+1. Check out the tag of the version you want, for example `TcpClient-1.0.0`. The `main` branch can need a MuLiN Creator that is not released yet.
 2. Build and install the libraries it uses first.
 3. Open the project file (`.mcproj`) in MuLiN Creator and export it as a library package.
 

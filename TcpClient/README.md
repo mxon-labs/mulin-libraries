@@ -1,4 +1,4 @@
-# MxonTcpClient
+# TcpClient
 
 Keeps a TCP connection to one server. It reconnects when the connection is lost, and splits received data into messages.
 
@@ -33,7 +33,7 @@ if (client.NewData) {
 
 ## Uses
 
-[MxonTcpSocket](../TcpSocket)
+[TcpSocket](../TcpSocket)
 
 ## Test application
 
