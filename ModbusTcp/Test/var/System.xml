@@ -11,8 +11,8 @@
         <Variable name="MainTask" section="VarGlobal" data_type="Mulin.TaskStatus" predefined="1" comment="Execution statistics of this task.">
             <AllowDataTypes>Mulin.TaskStatus</AllowDataTypes>
         </Variable>
-        <Variable name="ModbusTcpServer1" section="VarGlobal" data_type="Mulin.ModbusTcpServerStatus" predefined="1" comment="State of this communication item.">
-            <AllowDataTypes>Mulin.ModbusTcpServerStatus</AllowDataTypes>
+        <Variable name="ModbusTcpServer1" section="VarGlobal" data_type="Mulin.ModbusTcpServer" predefined="1" comment="State of this communication item.">
+            <AllowDataTypes>Mulin.ModbusTcpServer</AllowDataTypes>
         </Variable>
     </Variables>
 </MulinCreatorProject>

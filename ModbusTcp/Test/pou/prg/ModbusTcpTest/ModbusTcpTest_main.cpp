@@ -7,6 +7,10 @@
 #include "Pou/Fb/ModbusWriteRegisters/ModbusWriteRegisters.h"
 
 #include <chrono>
+// MuLiN USING — kept in step with the USING list by MuLiN Creator. Edit the list, not these lines.
+namespace Mxon {}
+using namespace ::Mxon;
+// MuLiN USING end
 
 namespace {
 
