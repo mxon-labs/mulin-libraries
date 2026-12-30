@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE MulinCreatorProject>
-<MulinCreatorProject software_version="1.0.12.9743" category="LIB" project_name="ModbusTcp" author="MXOn Corporation" createdTime="2026-12-22 18:29:25" memo="">
+<MulinCreatorProject software_version="1.0.18.9851" category="LIB" project_name="ModbusTcp" author="MXOn" project_version="1.0.0.0" createdTime="2026-12-22 18:29:25" memo="">
     <SecretData>9e1510f97974c340bbb4faa609f280e5b91fd1b10d4b2ab0</SecretData>
     <Files>
         <Pou>
@@ -44,7 +44,7 @@
     <LibraryReferences>
         <Reference name="TcpClient" version="1.0.0"/>
     </LibraryReferences>
-    <Library name="ModbusTcp" namespace="Mxon" version="1.0.0" author="MXOn Corporation" description="Modbus TCP client that sends requests one at a time over a single connection">
+    <Library name="ModbusTcp" namespace="Mxon" version="1.0.0" author="MXOn" description="Modbus TCP client that sends requests one at a time over a single connection">
         <Target platform="windows-pc" layout="Aligned"/>
         <Target platform="windows-pc" layout="Unaligned"/>
         <Target platform="linux-pc" layout="Aligned"/>
